@@ -34,7 +34,7 @@ LISTAS = {  # área -> listas propias que llevan competidor + fuente
     "movimientos": ["movimientos"],
 }
 CAMPO_FUENTE = {"perfiles": "url", "bibliotecas": "url"}
-NUMEROS = {"precios": ["precio"], "reputacion": ["nota", "cantidad"], "perfiles": ["seguidores", "publicaciones_por_semana"],
+NUMEROS = {"precios": ["precio"], "reputacion": ["nota", "cantidad", "escala"], "perfiles": ["seguidores", "publicaciones_por_semana"],
            "bibliotecas": ["activos"]}
 
 
@@ -68,6 +68,7 @@ def cargar_corrida(carpeta):
     return {"negocio": negocio, "areas": areas, "sintesis": sintesis, "cambios": cambios}
 
 
+MONEDA_OK = re.compile(r"[A-Z$%]{1,5}")
 DUENO = "dicho por el dueño"
 TLD_FALSOS = {"local", "localhost", "internal", "intranet", "lan", "invalid", "test", "home", "corp"}
 
@@ -162,6 +163,12 @@ def validar(corrida):
                     v = f.get(n)
                     if v is not None and not isinstance(v, (int, float)):
                         errores.append(f"{donde}: '{n}' tiene que ser número, no {v!r}")
+                if lista == "precios" and f.get("moneda") is not None and not (
+                        isinstance(f["moneda"], str) and MONEDA_OK.fullmatch(f["moneda"])):
+                    errores.append(f"{donde}: 'moneda' tiene que ser un texto corto como ARS, USD o % (no {f['moneda']!r})")
+                if lista == "reputacion" and f.get("escala") is not None and isinstance(f["escala"], (int, float)) \
+                        and not isinstance(f["escala"], bool) and f["escala"] <= 0:
+                    errores.append(f"{donde}: 'escala' tiene que ser mayor que 0")
                 if lista == "anuncios" and not f.get("activo_desde"):
                     avisos.append(f"{donde}: sin activo_desde (es lo que dice si el anuncio funciona)")
 
@@ -226,7 +233,7 @@ def main():
 
     salida = carpeta / (args[args.index("--salida") + 1] if "--salida" in args else "informe.html")
     paquete = dict(corrida, estadisticas={"datos": datos, "fuentes": fuentes})
-    incrustado = json.dumps(paquete, ensure_ascii=False).replace("</", "<\\/")
+    incrustado = json.dumps(paquete, ensure_ascii=False).replace("</", "<\\/").replace("<!--", "<\\!--")
     html = PLANTILLA.read_text(encoding="utf-8")
     if "/*__DATOS__*/null" not in html:
         raise SystemExit("ERROR: la plantilla no tiene el marcador /*__DATOS__*/null")

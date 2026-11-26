@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cóndor</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:">
 <meta name="theme-color" content="#0b1520">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1520'/%3E%3Crect x='10' y='10' width='12' height='12' rx='2' fill='%232b6ca3' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
 <style>
@@ -234,10 +235,10 @@ footer .pie-marca{display:block;margin-top:8px;font:600 13px var(--sans);color:v
 const D = /*__DATOS__*/null;
 const PAL = ["#2b6ca3","#d9642a","#2b8a5a","#7a52c7","#c2395f","#b98a12","#0c8599","#4f6fd6","#8c2b4f","#17456d"];
 const N = D.negocio, NEG = N.negocio || {}, A = D.areas || {}, S = D.sintesis || {};
-const COMP = {};
+const COMP = Object.create(null);
 (N.competidores || []).forEach((c, i) => COMP[c.id] = Object.assign({}, c, {color: PAL[i % PAL.length]}));
 COMP._vos = {id: "_vos", nombre: (NEG.nombre || "Vos") + " (vos)", color: "#0b1520"};
-const SC = {}; (S.competidores || []).forEach(c => SC[c.id] = c);
+const SC = Object.create(null); (S.competidores || []).forEach(c => SC[c.id] = c);
 let filtro = null, CONT = 0;
 
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -245,12 +246,18 @@ const num = n => typeof n === "number" ? n.toLocaleString("es-AR", {maximumFract
 const corto = n => typeof n !== "number" ? "—" : n >= 1e6 ? (n/1e6).toLocaleString("es-AR",{maximumFractionDigits:1}) + " M" : n >= 1e4 ? Math.round(n/1e3) + " mil" : num(n);
 const pasa = id => !filtro || id === filtro || id === "_vos";
 const lst = (area, campo) => ((A[area] || {})[campo] || []);
-const tag = id => `<span class="tag" style="--c:${COMP[id] ? COMP[id].color : "#999"}">${esc(COMP[id] ? COMP[id].nombre : (id || "—"))}</span>`;
-const fuente = (u, t) => !u ? "" : /^https?:/.test(u) ? `<a class="src" href="${esc(u)}" target="_blank" rel="noopener">${t || "fuente ↗"}</a>` : `<span class="src">${esc(u)}</span>`;
+/* Seguridad: todo dato que viene de afuera pasa por esc() (texto) o num() (número). Los links solo http(s). Los colores solo #rgb / #rrggbb. */
+const col = id => { const c = COMP[id] && COMP[id].color; return typeof c === "string" && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(c) ? c : "#999"; };
+const seguro = u => typeof u === "string" && /^https?:\/\/\S+$/i.test(u.trim()) ? u.trim() : null;
+const enlace = (u, inner, cls, style) => { const s = seguro(u); return s ? `<a${cls ? ` class="${cls}"` : ""}${style ? ` style="${style}"` : ""} href="${esc(s)}" target="_blank" rel="noopener noreferrer">${inner}</a>` : null; };
+const moneda = m => typeof m === "string" && /^[A-Z$%]{1,5}$/.test(m) ? m : "";
+const tag = id => `<span class="tag" style="--c:${col(id)}">${esc(COMP[id] ? COMP[id].nombre : (id || "—"))}</span>`;
+const fuente = (u, t) => !u ? "" : enlace(u, esc(t || "fuente ↗"), "src") || `<span class="src">${esc(u)}</span>`;
 const viejo = f => { const d = new Date(f + "T12:00:00"), h = new Date(N.fecha + "T12:00:00"); return (!f || isNaN(d) || isNaN(h) || (h - d) / 864e5 <= 183) ? "" : ` <span class="etq media" title="Dato de hace más de 6 meses">viejo (${esc(f)})</span>`; };
 const dias = f => { if (!f) return null; const d = Math.round((new Date(N.fecha) - new Date(f)) / 864e5); return isNaN(d) ? null : Math.max(0, d); };
 const li = arr => (arr && arr.length) ? `<ul class="lista">${arr.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="vacio">—</p>`;
-const fechaLarga = f => { const d = new Date(f + "T12:00:00"); return isNaN(d) ? (f || "") : d.toLocaleDateString("es-AR", {day: "numeric", month: "long", year: "numeric"}); };
+/* devuelve texto ya escapado: no volver a pasarlo por esc() */
+const fechaLarga = f => { const d = new Date(f + "T12:00:00"); return esc(isNaN(d) ? (f || "") : d.toLocaleDateString("es-AR", {day: "numeric", month: "long", year: "numeric"})); };
 const PLAT = {meta: "Meta · FB e IG", google: "Google", tiktok: "TikTok", linkedin: "LinkedIn", youtube: "YouTube", otra: "Otra"};
 
 function seccion(id, n, titulo, bajada, cuerpo, area) {
@@ -281,17 +288,17 @@ function portada() {
     <div class="sub">${esc([NEG.rubro, NEG.ubicacion].filter(Boolean).join(" · "))} — ${fechaLarga(N.fecha)}</div>
     <div class="cifras">
       <div class="cifra"><b>${comps.length}</b><span>competidores</span></div>
-      <div class="cifra"><b>${activos || "—"}</b><span>anuncios activos</span></div>
+      <div class="cifra"><b>${num(activos) === "0" ? "—" : num(activos)}</b><span>anuncios activos</span></div>
       <div class="cifra"><b>${lst("precios", "precios").filter(p => p.competidor !== "_vos").length || "—"}</b><span>precios relevados</span></div>
-      <div class="cifra"><b>${st.datos || "—"}</b><span>datos</span></div>
-      <div class="cifra"><b>${st.fuentes || "—"}</b><span>fuentes</span></div>
+      <div class="cifra"><b>${num(st.datos)}</b><span>datos</span></div>
+      <div class="cifra"><b>${num(st.fuentes)}</b><span>fuentes</span></div>
     </div>`;
 }
 
 function filtros() {
   const el = document.getElementById("filtros");
   el.innerHTML = `<small>Ver</small><button class="chip ${!filtro ? "on" : ""}" data-id="">Todos</button>` +
-    (N.competidores || []).map(c => `<button class="chip ${filtro === c.id ? "on" : ""}" data-id="${esc(c.id)}" style="--c:${COMP[c.id].color}"><i></i>${esc(c.nombre)}</button>`).join("");
+    (N.competidores || []).map(c => `<button class="chip ${filtro === c.id ? "on" : ""}" data-id="${esc(c.id)}" style="--c:${col(c.id)}"><i></i>${esc(c.nombre)}</button>`).join("");
   el.querySelectorAll(".chip").forEach(b => b.onclick = () => {
     filtro = b.dataset.id || null;
     history.replaceState(null, "", filtro ? "#competidor=" + filtro : location.pathname);
@@ -311,7 +318,7 @@ function sCambios() {
   const c = D.cambios;
   if (!c) return "";  // primera corrida: no hay con qué comparar
   if (!(c.items || []).length) return seccion("cambios", "02", "Qué cambió desde la última vez", `Comparado con la corrida del ${fechaLarga(c.desde)}.`,
-    `<p class="nota-cambios">No hubo cambios importantes desde el ${esc(fechaLarga(c.desde))}.</p>`);
+    `<p class="nota-cambios">No hubo cambios importantes desde el ${fechaLarga(c.desde)}.</p>`);
   const items = c.items.filter(i => pasa(i.competidor));
   if (!items.length) return "";
   return seccion("cambios", "02", "Qué cambió desde la última vez", `Comparado con la corrida del ${fechaLarga(c.desde)}.`,
@@ -345,11 +352,11 @@ function sOportunidades() {
 function sCompetidores() {
   const cs = (N.competidores || []).filter(c => pasa(c.id));
   if (!cs.length) return "";
-  const red = (r, u) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(r)} ↗</a>` : "";
+  const red = (r, u) => !u ? "" : enlace(u, `${esc(r)} ↗`) || `<span>${esc(r)}</span>`;
   return seccion("competidores", "05", "Los competidores", "Ordenados por nivel de amenaza.", `<div class="grilla">${cs
     .slice().sort((a, b) => ((SC[b.id] || {}).amenaza || 0) - ((SC[a.id] || {}).amenaza || 0))
-    .map(c => { const s = SC[c.id] || {}; const am = s.amenaza || 0;
-      return `<div class="tarjeta comp" style="border-top:4px solid ${COMP[c.id].color}">
+    .map(c => { const s = SC[c.id] || {}; const am = Math.max(0, Math.min(5, Math.round(Number(s.amenaza)) || 0));
+      return `<div class="tarjeta comp" style="border-top:4px solid ${col(c.id)}">
         <span class="etq ${esc(c.tipo)}">${esc(c.tipo || "")}</span>
         <h3>${esc(c.nombre)}</h3><p class="porque">${esc(c.por_que || c.ubicacion || "")}</p>
         ${am ? `<div class="amenaza">${[1,2,3,4,5].map(i => `<i class="${i <= am ? "on" : ""}"></i>`).join("")}<span>amenaza ${am}/5</span></div>` : ""}
@@ -367,16 +374,16 @@ function sPrecios() {
   ps.forEach(p => { const k = (p.categoria || p.producto || "Otros").trim(); (grupos[k] = grupos[k] || []).push(p); });
   const html = Object.entries(grupos).map(([k, filas]) => {
     const nums = filas.map(f => f.precio).filter(v => typeof v === "number");
-    const max = Math.max(...nums, 1), min = Math.min(...nums), monedas = [...new Set(filas.map(f => f.moneda).filter(Boolean))];
+    const max = Math.max(...nums, 1), min = Math.min(...nums), monedas = [...new Set(filas.map(f => moneda(f.moneda)).filter(Boolean))];
     const ajenos = filas.filter(f => f.competidor !== "_vos" && typeof f.precio === "number").map(f => f.precio);
     const prom = ajenos.length >= 2 ? ajenos.reduce((a, b) => a + b, 0) / ajenos.length : null;
     const unico = ajenos.length === 1 ? ajenos[0] : null;
     const suf = monedas.includes("%") ? "%" : "";
     filas.sort((a, b) => (a.precio ?? Infinity) - (b.precio ?? Infinity));
-    return `<div class="grupo-precio"><h3>${esc(k)} <small>${monedas.join(" / ")}${prom ? ` · promedio de la competencia ${num(prom < 100 ? Math.round(prom * 10) / 10 : Math.round(prom))}${suf}` : unico !== null ? ` · único precio publicado de la competencia: ${num(unico)}${suf}` : ""}</small></h3>
+    return `<div class="grupo-precio"><h3>${esc(k)} <small>${monedas.map(esc).join(" / ")}${prom ? ` · promedio de la competencia ${num(prom < 100 ? Math.round(prom * 10) / 10 : Math.round(prom))}${suf}` : unico !== null ? ` · único precio publicado de la competencia: ${num(unico)}${suf}` : ""}</small></h3>
       <div class="envolver"><table class="tabla"><thead><tr><th style="width:22%">Quién</th><th style="width:30%">Precio</th><th>Producto y condiciones</th><th></th></tr></thead><tbody>
       ${filas.map(f => `<tr class="${f.competidor === "_vos" ? "vos" : ""}"><td>${tag(f.competidor)}</td>
-        <td><div class="barrap" style="--c:${COMP[f.competidor] ? COMP[f.competidor].color : "#999"}"><span class="pr">${esc(f.precio_texto || num(f.precio))}</span><div class="pista">${typeof f.precio === "number" ? `<div style="width:${Math.max(4, f.precio / max * 100)}%"></div>` : ""}</div></div>${nums.length > 1 && f.precio === min ? `<span class="barata etqp">más barato</span>` : ""}${nums.length > 2 && f.precio === max ? `<span class="cara etqp">más caro</span>` : ""}</td>
+        <td><div class="barrap" style="--c:${col(f.competidor)}"><span class="pr">${esc(f.precio_texto || num(f.precio))}</span><div class="pista">${typeof f.precio === "number" ? `<div style="width:${Math.max(4, f.precio / max * 100)}%"></div>` : ""}</div></div>${nums.length > 1 && f.precio === min ? `<span class="barata etqp">más barato</span>` : ""}${nums.length > 2 && f.precio === max ? `<span class="cara etqp">más caro</span>` : ""}</td>
         <td>${esc(f.producto || "")}${f.unidad ? ` <span class="src">/ ${esc(f.unidad)}</span>` : ""}${f.condiciones ? `<div class="texto">${esc(f.condiciones)}</div>` : ""}</td>
         <td>${fuente(f.fuente)}${viejo(f.fecha)}</td></tr>`).join("")}
       </tbody></table></div></div>`;
@@ -391,7 +398,7 @@ function sAnuncios() {
   if (!bs.length && !an.length && !lst("anuncios", "hallazgos").length) return "";
   const biblios = bs.length ? `<div class="biblios">${bs.map(b => `<div class="biblio">${tag(b.competidor)}<span class="src">${esc(PLAT[b.plataforma] || b.plataforma)}</span>
       <b>${typeof b.activos === "number" ? b.activos : "?"}</b><span class="src">activos</span>
-      ${b.url ? `<a class="boton" href="${esc(b.url)}" target="_blank" rel="noopener">${b.verificado === false ? "abrir y revisar ↗" : "ver biblioteca ↗"}</a>` : ""}</div>`).join("")}</div>` : "";
+      ${b.url ? enlace(b.url, b.verificado === false ? "abrir y revisar ↗" : "ver biblioteca ↗", "boton") || `<span class="src">${esc(b.url)}</span>` : ""}</div>`).join("")}</div>` : "";
   const cards = an.length ? `<div class="grilla">${an.map(a => `<div class="tarjeta anuncio">
       <div class="arriba"><div>${tag(a.competidor)}<div class="meta" style="margin-top:6px"><span class="etq">${esc(PLAT[a.plataforma] || a.plataforma || "")}</span>${a.formato ? `<span class="etq">${esc(a.formato)}</span>` : ""}</div></div>
         ${a.d != null ? `<div class="dias ${a.d >= 30 ? "fuego" : ""}"><b>${a.d}</b><span>días activo</span></div>` : ""}</div>
@@ -399,7 +406,7 @@ function sAnuncios() {
       ${a.gancho ? `<div class="gancho">${esc(a.gancho)}</div>` : ""}
       ${a.texto ? `<div class="texto">${esc(a.texto)}</div>` : ""}
       ${a.oferta ? `<div class="fila"><b>Oferta</b>${esc(a.oferta)}</div>` : ""}
-      <div class="fila"><b>Botón y destino</b>${esc(a.cta || "—")}${a.landing ? ` → <a href="${esc(a.landing)}" target="_blank" rel="noopener">${esc(a.landing.replace(/^https?:\/\//, "").slice(0, 40))}</a>` : ""}</div>
+      <div class="fila"><b>Botón y destino</b>${esc(a.cta || "—")}${a.landing ? ` → ${enlace(a.landing, esc(String(a.landing).replace(/^https?:\/\//i, "").slice(0, 40))) || esc(String(a.landing).slice(0, 40))}` : ""}</div>
       <div style="margin-top:auto">${fuente(a.fuente, "ver anuncio ↗")} ${a.activo_desde ? `<span class="src">· desde ${esc(a.activo_desde)}</span>` : ""}</div>
     </div>`).join("")}</div>` : "";
   return seccion("anuncios", "07", "Anuncios", "Ordenados por días activos. Nadie paga meses por un anuncio que no vende.", biblios + cards + hallazgos("anuncios"), "anuncios");
@@ -437,13 +444,13 @@ function sRedes() {
 function sResenas() {
   const rs = lst("resenas", "reputacion").filter(r => pasa(r.competidor));
   if (!rs.length && !lst("resenas", "hallazgos").length) return "";
-  return seccion("resenas", "10", "Lo que dicen sus clientes", "Las quejas de sus clientes son lo que vos podés prometer.", `<div class="grilla">${rs.map(r => `<div class="tarjeta">
+  return seccion("resenas", "10", "Lo que dicen sus clientes", "Las quejas de sus clientes son lo que vos podés prometer.", `<div class="grilla">${rs.map(r => { const esca = typeof r.escala === "number" && r.escala > 0 ? r.escala : 5; return `<div class="tarjeta">
       ${tag(r.competidor)} <span class="etq">${esc(r.plataforma)}</span>
-      <div class="nota"><b>${num(r.nota)}</b><span>/ ${r.escala || 5} · ${num(r.cantidad)} reseñas</span></div>
-      <div class="estrellas"><div style="width:${typeof r.nota === "number" ? r.nota / (r.escala || 5) * 100 : 0}%"></div></div>
+      <div class="nota"><b>${num(r.nota)}</b><span>/ ${num(esca)} · ${num(r.cantidad)} reseñas</span></div>
+      <div class="estrellas"><div style="width:${typeof r.nota === "number" ? Math.max(0, Math.min(100, r.nota / esca * 100)) : 0}%"></div></div>
       <div class="dos"><div><h4>Elogian</h4><ul class="lista bien">${(r.elogios || []).map(x => `<li>${esc(x)}</li>`).join("") || "<li>—</li>"}</ul></div>
       <div><h4>Se quejan de</h4><ul class="lista mal">${(r.quejas || []).map(x => `<li>${esc(x)}</li>`).join("") || "<li>—</li>"}</ul></div></div>
-      <div style="margin-top:10px">${fuente(r.fuente)}${viejo(r.fecha)}</div></div>`).join("")}</div>` + hallazgos("resenas"), "resenas");
+      <div style="margin-top:10px">${fuente(r.fuente)}${viejo(r.fecha)}</div></div>`; }).join("")}</div>` + hallazgos("resenas"), "resenas");
 }
 
 function sBusqueda() {
@@ -453,15 +460,15 @@ function sBusqueda() {
   return seccion("busqueda", "11", "Dónde te encuentra el cliente", "Lo que aparece cuando alguien busca lo que vendés.", `<div class="grilla">${bs.map(b => `<div class="tarjeta consulta">
       <h3><span class="etq">${esc(TIPO[b.tipo] || b.tipo || "Google")}</span> ${esc(b.consulta)}</h3>
       ${(b.resultados || []).map(r => { const es = r.competidor && COMP[r.competidor]; const dim = filtro && r.competidor !== filtro && r.competidor !== "_vos";
-        return `<div class="res ${es ? "es" : "no"}" style="${dim ? "opacity:.35" : ""}"><span class="p">${esc(r.posicion)}</span><span class="t">${es ? tag(r.competidor) + " · " : ""}${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener" style="color:inherit">${esc(r.titulo || r.url)}</a>` : esc(r.titulo)}</span></div>`; }).join("")}
+        return `<div class="res ${es ? "es" : "no"}" style="${dim ? "opacity:.35" : ""}"><span class="p">${esc(r.posicion)}</span><span class="t">${es ? tag(r.competidor) + " · " : ""}${r.url ? enlace(r.url, esc(r.titulo || r.url), "", "color:inherit") || esc(r.titulo || r.url) : esc(r.titulo)}</span></div>`; }).join("")}
     </div>`).join("")}</div>` + hallazgos("busqueda"), "busqueda");
 }
 
 function sMovimientos() {
   const ms = lst("movimientos", "movimientos").filter(m => pasa(m.competidor)).slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
   if (!ms.length && !lst("movimientos", "hallazgos").length) return "";
-  return seccion("movimientos", "12", "Movimientos", "Hacia dónde va cada uno.", `<div class="linea-t">${ms.map(m => `<div class="evento" style="--c:${COMP[m.competidor] ? COMP[m.competidor].color : "#999"}">
-      <div class="f">${esc(fechaLarga(m.fecha))} · <span class="etq">${esc((m.tipo || "").replace("_", " "))}</span></div>
+  return seccion("movimientos", "12", "Movimientos", "Hacia dónde va cada uno.", `<div class="linea-t">${ms.map(m => `<div class="evento" style="--c:${col(m.competidor)}">
+      <div class="f">${fechaLarga(m.fecha)} · <span class="etq">${esc(String(m.tipo || "").replace("_", " "))}</span></div>
       <h3>${tag(m.competidor)} &nbsp;${esc(m.titulo)}</h3>${m.detalle ? `<div class="texto">${esc(m.detalle)}</div>` : ""}<div>${fuente(m.fuente)}</div></div>`).join("")}</div>` + hallazgos("movimientos"), "movimientos");
 }
 
@@ -469,11 +476,11 @@ function sFinal() {
   const nf = Object.entries(A).flatMap(([area, d]) => (d.no_encontrado || []).filter(x => pasa(x.competidor)).map(x => Object.assign({area}, x)));
   const urls = new Set();
   Object.values(A).forEach(d => Object.values(d).forEach(v => Array.isArray(v) && v.forEach(x => {
-    if (x && typeof x === "object") { ["fuente", "url"].forEach(k => x[k] && /^https?:/.test(x[k]) && urls.add(x[k])); (x.resultados || []).forEach(r => r.url && urls.add(r.url)); }
+    if (x && typeof x === "object") { ["fuente", "url"].forEach(k => seguro(x[k]) && urls.add(seguro(x[k]))); (x.resultados || []).forEach(r => seguro(r.url) && urls.add(seguro(r.url))); }
   })));
-  return seccion("fuentes", "13", "Fuentes y límites", "Todo dato del informe sale de una de estas páginas, vistas el " + esc(fechaLarga(N.fecha)) + ".", `
+  return seccion("fuentes", "13", "Fuentes y límites", "Todo dato del informe sale de una de estas páginas, vistas el " + fechaLarga(N.fecha) + ".", `
     ${nf.length ? `<details><summary>Lo que no pudimos ver (${nf.length})</summary><div style="margin-top:10px">${nf.map(x => `<div class="hall"><div>${tag(x.competidor)}</div><div><b>${esc(x.que)}</b> <span class="src">· ${esc(x.area)}</span></div><div></div><div class="d">Buscamos en: ${esc(x.donde || "")}</div></div>`).join("")}</div></details>` : ""}
-    <details><summary>Todas las fuentes (${urls.size})</summary><ol class="fuentes">${[...urls].sort().map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></li>`).join("")}</ol></details>`);
+    <details><summary>Todas las fuentes (${urls.size})</summary><ol class="fuentes">${[...urls].sort().map(u => `<li>${enlace(u, esc(u))}</li>`).join("")}</ol></details>`);
 }
 
 const SECCIONES = [["resumen","Resumen"],["cambios","Cambios"],["plan","Plan"],["oportunidades","Oportunidades"],["competidores","Competidores"],["precios","Precios"],["anuncios","Anuncios"],["oferta","Oferta"],["redes","Redes"],["resenas","Reseñas"],["busqueda","Búsqueda"],["movimientos","Movimientos"],["fuentes","Fuentes"]];
