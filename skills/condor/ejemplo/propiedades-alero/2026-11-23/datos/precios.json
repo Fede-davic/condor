@@ -1,0 +1,239 @@
+{
+  "area": "precios",
+  "fecha": "2026-11-23",
+  "resumen": "Faro Sur bajó la comisión de 3,5% a 3% y Casa Chañar bajó el alquiler de 2 ambientes 12,5%. Vereda Norte subió el alquiler 5,1%. Alero queda en el medio de la tabla en alquiler y entre los más baratos en comisión.",
+  "precios": [
+    {
+      "competidor": "_vos",
+      "producto": "Comisión por venta",
+      "categoria": "Comisión de venta",
+      "precio": 3,
+      "precio_texto": "3% + IVA",
+      "moneda": "%",
+      "unidad": "de la venta",
+      "condiciones": "",
+      "fecha": "2026-11-23",
+      "fuente": "https://propiedadesalero.example/honorarios"
+    },
+    {
+      "competidor": "vereda",
+      "producto": "Comisión por venta",
+      "categoria": "Comisión de venta",
+      "precio": 4,
+      "precio_texto": "4% + IVA",
+      "moneda": "%",
+      "unidad": "de la venta",
+      "condiciones": "Incluye fotos profesionales y video",
+      "fecha": "2026-11-23",
+      "fuente": "https://veredanorte.example/vender"
+    },
+    {
+      "competidor": "cuadra",
+      "producto": "Comisión por venta",
+      "categoria": "Comisión de venta",
+      "precio": 3,
+      "precio_texto": "3% + IVA",
+      "moneda": "%",
+      "unidad": "de la venta",
+      "condiciones": "Promesa: 60 días o no cobran honorarios",
+      "fecha": "2026-11-23",
+      "fuente": "https://cuadradoce.example/vender"
+    },
+    {
+      "competidor": "chanar",
+      "producto": "Comisión por venta",
+      "categoria": "Comisión de venta",
+      "precio": 3,
+      "precio_texto": "3% + IVA",
+      "moneda": "%",
+      "unidad": "de la venta",
+      "condiciones": "",
+      "fecha": "2026-11-23",
+      "fuente": "https://casachanar.example/honorarios"
+    },
+    {
+      "competidor": "faro",
+      "producto": "Comisión por venta",
+      "categoria": "Comisión de venta",
+      "precio": 3,
+      "precio_texto": "3% + IVA",
+      "moneda": "%",
+      "unidad": "de la venta",
+      "condiciones": "Valor de la web nacional; en sucursales puede variar",
+      "fecha": "2026-11-23",
+      "fuente": "https://farosur.example/vender"
+    },
+    {
+      "competidor": "_vos",
+      "producto": "Alquiler 2 amb. 45 m² Palermo Soho",
+      "categoria": "Alquiler de 2 ambientes en Palermo",
+      "precio": 790000,
+      "precio_texto": "$790.000",
+      "moneda": "ARS",
+      "unidad": "mes",
+      "condiciones": "Contrato a 3 años",
+      "fecha": "2026-11-23",
+      "fuente": "https://propiedadesalero.example/alquiler"
+    },
+    {
+      "competidor": "vereda",
+      "producto": "Alquiler 2 amb. 48 m² Palermo Hollywood",
+      "categoria": "Alquiler de 2 ambientes en Palermo",
+      "precio": 820000,
+      "precio_texto": "$820.000",
+      "moneda": "ARS",
+      "unidad": "mes",
+      "condiciones": "Aceptan seguro de caución",
+      "fecha": "2026-11-23",
+      "fuente": "https://veredanorte.example/alquiler"
+    },
+    {
+      "competidor": "cuadra",
+      "producto": "Alquiler 2 amb. 44 m² Palermo Soho",
+      "categoria": "Alquiler de 2 ambientes en Palermo",
+      "precio": 760000,
+      "precio_texto": "$760.000",
+      "moneda": "ARS",
+      "unidad": "mes",
+      "condiciones": "",
+      "fecha": "2026-11-23",
+      "fuente": "https://cuadradoce.example/alquiler"
+    },
+    {
+      "competidor": "chanar",
+      "producto": "Alquiler 2 amb. 42 m² Palermo Viejo",
+      "categoria": "Alquiler de 2 ambientes en Palermo",
+      "precio": 665000,
+      "precio_texto": "$665.000",
+      "moneda": "ARS",
+      "unidad": "mes",
+      "condiciones": "Sin comisión de gestión para el inquilino",
+      "fecha": "2026-11-23",
+      "fuente": "https://casachanar.example/alquiler"
+    },
+    {
+      "competidor": "faro",
+      "producto": "Alquiler 2 amb. 50 m² Palermo",
+      "categoria": "Alquiler de 2 ambientes en Palermo",
+      "precio": 850000,
+      "precio_texto": "$850.000",
+      "moneda": "ARS",
+      "unidad": "mes",
+      "condiciones": "",
+      "fecha": "2026-11-23",
+      "fuente": "https://farosur.example/alquiler"
+    },
+    {
+      "competidor": "_vos",
+      "producto": "Administración mensual",
+      "categoria": "Administración de alquileres",
+      "precio": 5,
+      "precio_texto": "5% del alquiler",
+      "moneda": "%",
+      "unidad": "mes",
+      "condiciones": "Incluye cobro y liquidación al propietario",
+      "fecha": "2026-11-23",
+      "fuente": "https://propiedadesalero.example/administracion"
+    },
+    {
+      "competidor": "vereda",
+      "producto": "Administración mensual",
+      "categoria": "Administración de alquileres",
+      "precio": 6,
+      "precio_texto": "6% del alquiler",
+      "moneda": "%",
+      "unidad": "mes",
+      "condiciones": "",
+      "fecha": "2026-11-23",
+      "fuente": "https://veredanorte.example/administracion"
+    },
+    {
+      "competidor": "cuadra",
+      "producto": "Administración mensual",
+      "categoria": "Administración de alquileres",
+      "precio": 5,
+      "precio_texto": "5% del alquiler",
+      "moneda": "%",
+      "unidad": "mes",
+      "condiciones": "",
+      "fecha": "2026-11-23",
+      "fuente": "https://cuadradoce.example/administracion"
+    },
+    {
+      "competidor": "cerro",
+      "producto": "Administración de temporarios",
+      "categoria": "Administración de temporarios",
+      "precio": 18,
+      "precio_texto": "18% de lo cobrado",
+      "moneda": "%",
+      "unidad": "mes",
+      "condiciones": "Alquiler temporario; no es contrato tradicional",
+      "fecha": "2026-11-23",
+      "fuente": "https://cerrochico.example/propietarios"
+    },
+    {
+      "competidor": "faro",
+      "producto": "Administración mensual",
+      "categoria": "Administración de alquileres",
+      "precio": 5,
+      "precio_texto": "5% del alquiler",
+      "moneda": "%",
+      "unidad": "mes",
+      "condiciones": "",
+      "fecha": "2026-11-23",
+      "fuente": "https://farosur.example/administracion"
+    },
+    {
+      "competidor": "vereda",
+      "producto": "Tasación",
+      "categoria": "Tasación",
+      "precio": 0,
+      "precio_texto": "Gratis",
+      "moneda": "ARS",
+      "unidad": "tasación",
+      "condiciones": "En 24 horas",
+      "fecha": "2026-11-23",
+      "fuente": "https://veredanorte.example/tasacion"
+    },
+    {
+      "competidor": "cuadra",
+      "producto": "Tasación",
+      "categoria": "Tasación",
+      "precio": 0,
+      "precio_texto": "Gratis",
+      "moneda": "ARS",
+      "unidad": "tasación",
+      "condiciones": "Solo si publicás con ellos",
+      "fecha": "2026-11-23",
+      "fuente": "https://cuadradoce.example/tasacion"
+    },
+    {
+      "competidor": "faro",
+      "producto": "Tasación",
+      "categoria": "Tasación",
+      "precio": 0,
+      "precio_texto": "Gratis",
+      "moneda": "ARS",
+      "unidad": "tasación",
+      "condiciones": "",
+      "fecha": "2026-11-23",
+      "fuente": "https://farosur.example/tasacion"
+    }
+  ],
+  "hallazgos": [
+    {
+      "competidor": "faro",
+      "titulo": "Bajó la comisión de venta a 3%",
+      "detalle": "En la copia de Wayback del 16 de noviembre la web decía 3,5%.",
+      "fuente": "https://web.archive.example/20261116/farosur.example/vender",
+      "confianza": "alta"
+    }
+  ],
+  "no_encontrado": [
+    {
+      "competidor": "cerro",
+      "que": "Alquiler de 2 ambientes tradicional",
+      "donde": "Su web solo publica temporarios"
+    }
+  ]
+}

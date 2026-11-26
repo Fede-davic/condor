@@ -1,0 +1,101 @@
+{
+  "area": "resenas",
+  "fecha": "2026-11-23",
+  "resumen": "Alero (4,7) sigue con la mejor nota. Casa Chañar bajó de 4,3 a 4,1 por no contestar los fines de semana; en Faro Sur la queja es el trato impersonal.",
+  "reputacion": [
+    {
+      "competidor": "_vos",
+      "plataforma": "Google Maps",
+      "nota": 4.7,
+      "escala": 5,
+      "cantidad": 90,
+      "elogios": [
+        "trato personal",
+        "las fotos de los departamentos"
+      ],
+      "quejas": [
+        "pocos departamentos publicados"
+      ],
+      "fuente": "https://maps.example/propiedadesalero"
+    },
+    {
+      "competidor": "vereda",
+      "plataforma": "Google Maps",
+      "nota": 4.4,
+      "escala": 5,
+      "cantidad": 326,
+      "elogios": [
+        "rapidez para mostrar",
+        "claridad con los gastos"
+      ],
+      "quejas": [
+        "tardan en devolver el depósito (varias menciones)",
+        "mucha rotación de asesores"
+      ],
+      "fuente": "https://maps.example/veredanorte"
+    },
+    {
+      "competidor": "cuadra",
+      "plataforma": "Google Maps",
+      "nota": 4.6,
+      "escala": 5,
+      "cantidad": 142,
+      "elogios": [
+        "la honestidad en la tasación",
+        "acompañan hasta la escritura"
+      ],
+      "quejas": [
+        "pocas propiedades en alquiler"
+      ],
+      "fuente": "https://maps.example/cuadradoce"
+    },
+    {
+      "competidor": "chanar",
+      "plataforma": "Google Maps",
+      "nota": 4.1,
+      "escala": 5,
+      "cantidad": 104,
+      "elogios": [
+        "precio sin comisión"
+      ],
+      "quejas": [
+        "no contestan WhatsApp los fines de semana (muchas menciones)",
+        "avisos desactualizados"
+      ],
+      "fuente": "https://maps.example/casachanar"
+    },
+    {
+      "competidor": "cerro",
+      "plataforma": "Google Maps",
+      "nota": 4.0,
+      "escala": 5,
+      "cantidad": 205,
+      "elogios": [
+        "rinde más que el alquiler tradicional"
+      ],
+      "quejas": [
+        "rotación de huéspedes y ruidos (quejas de vecinos)",
+        "demora en liquidar"
+      ],
+      "fuente": "https://maps.example/cerrochico"
+    },
+    {
+      "competidor": "faro",
+      "plataforma": "Google Maps",
+      "nota": 3.9,
+      "escala": 5,
+      "cantidad": 1184,
+      "elogios": [
+        "marca conocida",
+        "muchas propiedades"
+      ],
+      "quejas": [
+        "atención impersonal (la queja más repetida)",
+        "cada sucursal es distinta"
+      ],
+      "fuente": "https://maps.example/farosur"
+    }
+  ],
+  "hallazgos": [],
+  "no_encontrado": []
+}

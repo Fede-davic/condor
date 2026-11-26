@@ -1,0 +1,101 @@
+{
+  "area": "oferta",
+  "fecha": "2026-11-23",
+  "resumen": "Todos usan WhatsApp como puerta de entrada. Cuadra Doce es la única con garantía escrita de venta; Vereda Norte es la única que habla de alquilar sin garante.",
+  "ofertas": [
+    {
+      "competidor": "vereda",
+      "propuesta_valor": "Alquilá sin vueltas, mostramos hoy",
+      "productos": [
+        "Alquiler",
+        "Venta",
+        "Administración",
+        "Seguro de caución"
+      ],
+      "garantia": "",
+      "cta_principal": "Enviar mensaje por WhatsApp",
+      "embudo": "Reel o anuncio → WhatsApp → visita",
+      "tecnologia": [
+        "Sitio a medida",
+        "Meta Pixel",
+        "Google Analytics",
+        "Botón de WhatsApp"
+      ],
+      "fuente": "https://veredanorte.example/"
+    },
+    {
+      "competidor": "cuadra",
+      "propuesta_valor": "Vendemos tu departamento en 60 días",
+      "productos": [
+        "Venta",
+        "Tasación",
+        "Inversión en pozo"
+      ],
+      "garantia": "Si no se vende en 60 días no cobran honorarios",
+      "cta_principal": "Pedí tu tasación",
+      "embudo": "Carrusel → formulario de tasación → visita",
+      "tecnologia": [
+        "WordPress",
+        "Meta Pixel",
+        "Google Tag Manager"
+      ],
+      "fuente": "https://cuadradoce.example/"
+    },
+    {
+      "competidor": "chanar",
+      "propuesta_valor": "Alquileres sin gastos de gestión para el inquilino",
+      "productos": [
+        "Alquiler"
+      ],
+      "garantia": "",
+      "cta_principal": "Ver propiedades",
+      "embudo": "Búsqueda en Google → ficha → WhatsApp",
+      "tecnologia": [
+        "WordPress",
+        "Google Ads",
+        "Google Analytics"
+      ],
+      "fuente": "https://casachanar.example/"
+    },
+    {
+      "competidor": "cerro",
+      "propuesta_valor": "Que tu departamento rinda más en temporario",
+      "productos": [
+        "Administración de temporarios",
+        "Cálculo de rendimiento"
+      ],
+      "garantia": "",
+      "cta_principal": "Pedí tu cálculo gratis",
+      "embudo": "Reel → WhatsApp → cálculo → contrato",
+      "tecnologia": [
+        "Wix",
+        "Meta Pixel",
+        "Botón de WhatsApp"
+      ],
+      "fuente": "https://cerrochico.example/"
+    },
+    {
+      "competidor": "faro",
+      "propuesta_valor": "La red inmobiliaria más grande del país",
+      "productos": [
+        "Venta",
+        "Alquiler",
+        "Tasación",
+        "Administración",
+        "Créditos"
+      ],
+      "garantia": "",
+      "cta_principal": "Pedí tu tasación",
+      "embudo": "Anuncio → formulario → sucursal más cercana",
+      "tecnologia": [
+        "Plataforma propia",
+        "Meta Pixel",
+        "Google Ads",
+        "HubSpot"
+      ],
+      "fuente": "https://farosur.example/"
+    }
+  ],
+  "hallazgos": [],
+  "no_encontrado": []
+}

@@ -1,0 +1,33 @@
+{
+  "area": "movimientos",
+  "fecha": "2026-11-16",
+  "resumen": "Faro Sur se prepara para crecer en CABA y Vereda Norte ya abrió en Villa Crespo.",
+  "movimientos": [
+    {
+      "competidor": "vereda",
+      "fecha": "2026-11-03",
+      "tipo": "apertura",
+      "titulo": "Abre oficina en Villa Crespo",
+      "detalle": "Anunciado en Instagram; cartel en la calle.",
+      "fuente": "https://instagram.example/p/vn9"
+    },
+    {
+      "competidor": "cuadra",
+      "fecha": "2026-10-20",
+      "tipo": "cambio_web",
+      "titulo": "Nueva sección de inversiones en pozo",
+      "detalle": "Suma pestaña «Invertí» en su web.",
+      "fuente": "https://cuadradoce.example/invertir"
+    },
+    {
+      "competidor": "faro",
+      "fecha": "2026-11-10",
+      "tipo": "contratacion",
+      "titulo": "Busca 12 asesores comerciales en CABA",
+      "detalle": "Publicó 12 avisos en el portal de empleo.",
+      "fuente": "https://empleos.example/faro-sur"
+    }
+  ],
+  "hallazgos": [],
+  "no_encontrado": []
+}

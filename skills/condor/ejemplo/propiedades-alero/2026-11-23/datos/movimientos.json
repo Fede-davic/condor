@@ -1,0 +1,49 @@
+{
+  "area": "movimientos",
+  "fecha": "2026-11-23",
+  "resumen": "Faro Sur abre en Palermo Soho el 1 de diciembre, muy cerca de Alero. Vereda Norte sigue sumando equipo.",
+  "movimientos": [
+    {
+      "competidor": "vereda",
+      "fecha": "2026-11-03",
+      "tipo": "apertura",
+      "titulo": "Abre oficina en Villa Crespo",
+      "detalle": "Anunciado en Instagram; cartel en la calle.",
+      "fuente": "https://instagram.example/p/vn9"
+    },
+    {
+      "competidor": "cuadra",
+      "fecha": "2026-10-20",
+      "tipo": "cambio_web",
+      "titulo": "Nueva sección de inversiones en pozo",
+      "detalle": "Suma pestaña «Invertí» en su web.",
+      "fuente": "https://cuadradoce.example/invertir"
+    },
+    {
+      "competidor": "faro",
+      "fecha": "2026-11-10",
+      "tipo": "contratacion",
+      "titulo": "Busca 12 asesores comerciales en CABA",
+      "detalle": "Publicó 12 avisos en el portal de empleo.",
+      "fuente": "https://empleos.example/faro-sur"
+    },
+    {
+      "competidor": "faro",
+      "fecha": "2026-11-19",
+      "tipo": "apertura",
+      "titulo": "Abre sucursal en Palermo Soho, a 6 cuadras de Alero",
+      "detalle": "Aviso de apertura en Instagram con fecha el 1 de diciembre.",
+      "fuente": "https://instagram.example/p/fs77"
+    },
+    {
+      "competidor": "vereda",
+      "fecha": "2026-11-18",
+      "tipo": "contratacion",
+      "titulo": "Busca 3 asesores comerciales para alquileres",
+      "detalle": "Aviso en LinkedIn y en su web.",
+      "fuente": "https://linkedin.example/jobs/vereda-norte"
+    }
+  ],
+  "hallazgos": [],
+  "no_encontrado": []
+}

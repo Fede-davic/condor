@@ -1,0 +1,151 @@
+{
+  "area": "anuncios",
+  "fecha": "2026-11-16",
+  "resumen": "Faro Sur tiene el anuncio más viejo (más de cinco meses prendido) y 11 activos. Cuadra Doce se apoya en una garantía de venta que lleva casi tres meses. Todos mandan a WhatsApp o a una ficha de tasación: en este rubro se vende conversando.",
+  "anuncios": [
+    {
+      "competidor": "vereda",
+      "plataforma": "meta",
+      "activo_desde": "2026-09-20",
+      "formato": "video",
+      "gancho": "Alquilá sin vueltas: te mostramos 3 deptos hoy",
+      "texto": "Recorrido en video por 3 departamentos de Palermo Hollywood.",
+      "cta": "Enviar mensaje",
+      "oferta": "",
+      "landing": "https://wa.example/vereda",
+      "fuente": "https://facebook.example/ads/library/?id=1001"
+    },
+    {
+      "competidor": "vereda",
+      "plataforma": "meta",
+      "activo_desde": "2026-10-28",
+      "formato": "imagen",
+      "gancho": "Tasación en 24 horas, sin costo",
+      "texto": "Sabé cuánto vale tu departamento antes del viernes.",
+      "cta": "Enviar mensaje",
+      "oferta": "Tasación gratis",
+      "landing": "https://wa.example/vereda",
+      "fuente": "https://facebook.example/ads/library/?id=1002"
+    },
+    {
+      "competidor": "cuadra",
+      "plataforma": "meta",
+      "activo_desde": "2026-08-30",
+      "formato": "carrusel",
+      "gancho": "Tu depto vendido en 60 días o no cobramos honorarios",
+      "texto": "Garantía de venta para propietarios de Palermo.",
+      "cta": "Más información",
+      "oferta": "Garantía de 60 días",
+      "landing": "https://cuadradoce.example/vender",
+      "fuente": "https://facebook.example/ads/library/?id=1003"
+    },
+    {
+      "competidor": "chanar",
+      "plataforma": "google",
+      "activo_desde": "2026-10-05",
+      "formato": "texto",
+      "gancho": "Alquileres en Palermo | Sin gastos de gestión",
+      "texto": "Departamentos de 1 y 2 ambientes con inquilino sin comisión.",
+      "cta": "Ver propiedades",
+      "oferta": "Sin comisión para el inquilino",
+      "landing": "https://casachanar.example/alquiler",
+      "fuente": "https://adstransparency.example/?domain=chanar&id=2001"
+    },
+    {
+      "competidor": "faro",
+      "plataforma": "meta",
+      "activo_desde": "2026-06-12",
+      "formato": "video",
+      "gancho": "Vendé con la red más grande del país",
+      "texto": "42 sucursales, una sola base de compradores.",
+      "cta": "Pedir tasación",
+      "oferta": "",
+      "landing": "https://farosur.example/tasacion",
+      "fuente": "https://facebook.example/ads/library/?id=1004"
+    },
+    {
+      "competidor": "cerro",
+      "plataforma": "meta",
+      "activo_desde": "2026-11-04",
+      "formato": "video",
+      "gancho": "Tu depto, a USD 2.100 por mes en temporario",
+      "texto": "Mostramos lo que rinde un 2 ambientes en alquiler temporario.",
+      "cta": "Enviar mensaje",
+      "oferta": "Cálculo de rendimiento gratis",
+      "landing": "https://wa.example/cerro",
+      "fuente": "https://facebook.example/ads/library/?id=1005"
+    },
+    {
+      "competidor": "cuadra",
+      "plataforma": "meta",
+      "activo_desde": "2026-11-02",
+      "formato": "imagen",
+      "gancho": "Visitas los sábados en Palermo Hollywood",
+      "texto": "Recorré departamentos con un asesor, sin turno.",
+      "cta": "Más información",
+      "oferta": "",
+      "landing": "https://cuadradoce.example/visitas",
+      "fuente": "https://facebook.example/ads/library/?id=1007"
+    }
+  ],
+  "bibliotecas": [
+    {
+      "competidor": "vereda",
+      "plataforma": "meta",
+      "activos": 4,
+      "verificado": true,
+      "url": "https://facebook.example/ads/library/?active_status=active&country=AR&q=Vereda%20Norte"
+    },
+    {
+      "competidor": "cuadra",
+      "plataforma": "meta",
+      "activos": 5,
+      "verificado": true,
+      "url": "https://facebook.example/ads/library/?active_status=active&country=AR&q=Cuadra%20Doce"
+    },
+    {
+      "competidor": "chanar",
+      "plataforma": "google",
+      "activos": 2,
+      "verificado": true,
+      "url": "https://adstransparency.example/?region=AR&domain=casachanar.example"
+    },
+    {
+      "competidor": "cerro",
+      "plataforma": "meta",
+      "activos": 1,
+      "verificado": true,
+      "url": "https://facebook.example/ads/library/?active_status=active&country=AR&q=Cerro%20Chico"
+    },
+    {
+      "competidor": "faro",
+      "plataforma": "meta",
+      "activos": 11,
+      "verificado": true,
+      "url": "https://facebook.example/ads/library/?active_status=active&country=AR&q=Faro%20Sur"
+    }
+  ],
+  "hallazgos": [
+    {
+      "competidor": "cuadra",
+      "titulo": "Su garantía de 60 días lleva casi 3 meses prendida",
+      "detalle": "Es el anuncio que más tiempo sostiene una boutique: probablemente le trae propietarios.",
+      "fuente": "https://facebook.example/ads/library/?id=1003",
+      "confianza": "alta"
+    },
+    {
+      "competidor": "faro",
+      "titulo": "Tiene 11 anuncios activos contra 1 a 7 del resto",
+      "detalle": "Es la única red que invierte fuerte todos los días.",
+      "fuente": "https://facebook.example/ads/library/?active_status=active&country=AR&q=Faro%20Sur",
+      "confianza": "alta"
+    }
+  ],
+  "no_encontrado": [
+    {
+      "competidor": "cerro",
+      "que": "Anuncios en Google",
+      "donde": "Centro de transparencia de Google Ads (sin resultados para su dominio)"
+    }
+  ]
+}

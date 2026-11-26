@@ -1,0 +1,111 @@
+{
+  "area": "busqueda",
+  "fecha": "2026-11-23",
+  "resumen": "Alero no aparece entre los primeros resultados de ninguna búsqueda del barrio. Faro Sur y Vereda Norte ocupan lo más alto; en Google Maps gana quien más reseñas tiene.",
+  "busquedas": [
+    {
+      "consulta": "inmobiliaria en Palermo",
+      "tipo": "google",
+      "resultados": [
+        {
+          "posicion": 1,
+          "competidor": "faro",
+          "titulo": "Faro Sur Propiedades | Inmobiliaria en Palermo",
+          "url": "https://farosur.example/palermo"
+        },
+        {
+          "posicion": 2,
+          "competidor": null,
+          "titulo": "Las 10 mejores inmobiliarias de Palermo - Blog",
+          "url": "https://blog.example/inmobiliarias-palermo"
+        },
+        {
+          "posicion": 3,
+          "competidor": "vereda",
+          "titulo": "Vereda Norte Inmobiliaria | Alquiler y venta",
+          "url": "https://veredanorte.example/"
+        },
+        {
+          "posicion": 4,
+          "competidor": "cuadra",
+          "titulo": "Cuadra Doce Propiedades",
+          "url": "https://cuadradoce.example/"
+        }
+      ]
+    },
+    {
+      "consulta": "alquilar departamento en palermo sin garantía propietaria",
+      "tipo": "google",
+      "resultados": [
+        {
+          "posicion": 1,
+          "competidor": "vereda",
+          "titulo": "Alquilá sin garantía propietaria | Vereda Norte",
+          "url": "https://veredanorte.example/caucion"
+        },
+        {
+          "posicion": 2,
+          "competidor": null,
+          "titulo": "Seguro de caución: cómo funciona - Guía",
+          "url": "https://guia.example/caucion"
+        },
+        {
+          "posicion": 3,
+          "competidor": "chanar",
+          "titulo": "Casa Chañar | Alquileres sin comisión",
+          "url": "https://casachanar.example/alquiler"
+        }
+      ]
+    },
+    {
+      "consulta": "inmobiliaria palermo",
+      "tipo": "maps",
+      "resultados": [
+        {
+          "posicion": 1,
+          "competidor": "faro",
+          "titulo": "Faro Sur Propiedades (3,9 · 1.184 reseñas)",
+          "url": "https://maps.example/farosur"
+        },
+        {
+          "posicion": 2,
+          "competidor": "cuadra",
+          "titulo": "Cuadra Doce Propiedades (4,6 · 142 reseñas)",
+          "url": "https://maps.example/cuadradoce"
+        },
+        {
+          "posicion": 3,
+          "competidor": "vereda",
+          "titulo": "Vereda Norte Inmobiliaria (4,4 · 326 reseñas)",
+          "url": "https://maps.example/veredanorte"
+        },
+        {
+          "posicion": 5,
+          "competidor": "_vos",
+          "titulo": "Propiedades Alero (4,7 · 90 reseñas)",
+          "url": "https://maps.example/propiedadesalero"
+        }
+      ]
+    },
+    {
+      "consulta": "¿qué inmobiliaria me recomendás en Palermo?",
+      "tipo": "ia",
+      "resultados": [
+        {
+          "posicion": 1,
+          "competidor": "faro",
+          "titulo": "Faro Sur Propiedades",
+          "url": "https://farosur.example/"
+        },
+        {
+          "posicion": 2,
+          "competidor": "vereda",
+          "titulo": "Vereda Norte Inmobiliaria",
+          "url": "https://veredanorte.example/"
+        }
+      ]
+    }
+  ],
+  "hallazgos": [],
+  "no_encontrado": []
+}

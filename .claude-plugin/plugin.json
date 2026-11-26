@@ -1,0 +1,10 @@
+{
+  "name": "condor",
+  "version": "1.0.0",
+  "description": "Cóndor: agente que espía a tu competencia: precios, anuncios activos, redes, reseñas, búsquedas y movimientos, con fuente y fecha. Para cualquier rubro, con fuentes argentinas.",
+  "author": { "name": "DAVIC SYSTEMS" },
+  "homepage": "https://github.com/Fede-davic/condor",
+  "repository": "https://github.com/Fede-davic/condor",
+  "license": "MIT",
+  "keywords": ["competencia", "competitive-intelligence", "anuncios", "precios", "marketing", "agentes", "argentina", "spanish"]
+}

@@ -1,0 +1,131 @@
+{
+  "desde": "2026-11-16",
+  "hasta": "2026-11-23",
+  "items": [
+    {
+      "tipo": "precio",
+      "competidor": "faro",
+      "texto": "Faro Sur Propiedades bajó Comisión de venta un 14,3%",
+      "antes": 3.5,
+      "despues": 3,
+      "importancia": "alta",
+      "fuente": "https://farosur.example/vender"
+    },
+    {
+      "tipo": "precio",
+      "competidor": "chanar",
+      "texto": "Casa Chañar Inmuebles bajó Alquiler de 2 ambientes en Palermo un 12,5%",
+      "antes": 760000,
+      "despues": 665000,
+      "importancia": "alta",
+      "fuente": "https://casachanar.example/alquiler"
+    },
+    {
+      "tipo": "anuncio_nuevo",
+      "competidor": "vereda",
+      "texto": "Vereda Norte Inmobiliaria prendió un anuncio nuevo en Meta: “Alquilá sin garantía propietaria”",
+      "antes": null,
+      "despues": null,
+      "importancia": "alta",
+      "fuente": "https://facebook.example/ads/library/?id=1006"
+    },
+    {
+      "tipo": "anuncios_cantidad",
+      "competidor": "vereda",
+      "texto": "Vereda Norte Inmobiliaria pasó de 4 a 7 anuncios activos en Meta",
+      "antes": 4,
+      "despues": 7,
+      "importancia": "alta",
+      "fuente": "https://facebook.example/ads/library/?active_status=active&country=AR&q=Vereda%20Norte"
+    },
+    {
+      "tipo": "reputacion",
+      "competidor": "chanar",
+      "texto": "La nota de Casa Chañar Inmuebles en Google Maps bajó de 4,3 a 4,1",
+      "antes": 4.3,
+      "despues": 4.1,
+      "importancia": "alta",
+      "fuente": "https://maps.example/casachanar"
+    },
+    {
+      "tipo": "seguidores",
+      "competidor": "vereda",
+      "texto": "Vereda Norte Inmobiliaria ganó 1.700 seguidores en Instagram (+13,7%)",
+      "antes": 12400,
+      "despues": 14100,
+      "importancia": "alta",
+      "fuente": "https://instagram.example/vereda"
+    },
+    {
+      "tipo": "movimiento",
+      "competidor": "faro",
+      "texto": "Faro Sur Propiedades: Abre sucursal en Palermo Soho, a 6 cuadras de Alero",
+      "antes": null,
+      "despues": null,
+      "importancia": "alta",
+      "fuente": "https://instagram.example/p/fs77"
+    },
+    {
+      "tipo": "movimiento",
+      "competidor": "vereda",
+      "texto": "Vereda Norte Inmobiliaria: Busca 3 asesores comerciales para alquileres",
+      "antes": null,
+      "despues": null,
+      "importancia": "alta",
+      "fuente": "https://linkedin.example/jobs/vereda-norte"
+    },
+    {
+      "tipo": "precio",
+      "competidor": "vereda",
+      "texto": "Vereda Norte Inmobiliaria subió Alquiler de 2 ambientes en Palermo un 5,1%",
+      "antes": 780000,
+      "despues": 820000,
+      "importancia": "media",
+      "fuente": "https://veredanorte.example/alquiler"
+    },
+    {
+      "tipo": "anuncio_pausado",
+      "competidor": "cuadra",
+      "texto": "Cuadra Doce Propiedades apagó el anuncio “Visitas los sábados en Palermo Hollywood”",
+      "antes": null,
+      "despues": null,
+      "importancia": "media"
+    },
+    {
+      "tipo": "anuncios_cantidad",
+      "competidor": "cuadra",
+      "texto": "Cuadra Doce Propiedades pasó de 5 a 4 anuncios activos en Meta",
+      "antes": 5,
+      "despues": 4,
+      "importancia": "media",
+      "fuente": "https://facebook.example/ads/library/?active_status=active&country=AR&q=Cuadra%20Doce"
+    },
+    {
+      "tipo": "resenas_nuevas",
+      "competidor": "vereda",
+      "texto": "Vereda Norte Inmobiliaria sumó 16 reseñas en Google Maps",
+      "antes": 310,
+      "despues": 326,
+      "importancia": "baja",
+      "fuente": "https://maps.example/veredanorte"
+    },
+    {
+      "tipo": "seguidores",
+      "competidor": "_vos",
+      "texto": "Vos ganó 60 seguidores en Instagram (+2,1%)",
+      "antes": 2900,
+      "despues": 2960,
+      "importancia": "baja",
+      "fuente": "https://instagram.example/_vos"
+    },
+    {
+      "tipo": "seguidores",
+      "competidor": "cuadra",
+      "texto": "Cuadra Doce Propiedades ganó 700 seguidores en Instagram (+8,5%)",
+      "antes": 8200,
+      "despues": 8900,
+      "importancia": "baja",
+      "fuente": "https://instagram.example/cuadra"
+    }
+  ]
+}

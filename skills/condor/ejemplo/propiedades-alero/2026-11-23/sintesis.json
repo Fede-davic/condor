@@ -1,0 +1,170 @@
+{
+  "resumen": "Tu competidor más peligroso hoy es Vereda Norte: creció 13,7% en seguidores en una semana, pasó de 4 a 7 anuncios y lanzó una oferta de alquiler sin garante. Faro Sur abre a seis cuadras de tu local el 1 de diciembre. Vos tenés la mejor nota de la zona (4,7) y una comisión de 3%, que desde esta semana también cobra Faro Sur, pero casi no aparecés en Google ni en Instagram.",
+  "conclusiones": [
+    "Vereda Norte tiene 7 anuncios activos y vos ninguno: hoy le habla todos los días a tus inquilinos.",
+    "Tu nota (4,7) es la más alta de Palermo, pero tenés 90 reseñas contra 326 de Vereda Norte: te falta volumen, no calidad.",
+    "Casa Chañar bajó el alquiler de 2 ambientes 12,5% y su nota cayó a 4,1 por no contestar los fines de semana.",
+    "Faro Sur bajó la comisión de 3,5% a 3% y abre sucursal en Palermo Soho el 1 de diciembre."
+  ],
+  "competidores": [
+    {
+      "id": "vereda",
+      "amenaza": 5,
+      "posicionamiento": "La inmobiliaria joven de los reels: alquilás rápido y sin garante",
+      "fortalezas": [
+        "Reels de recorrido con 180 mil vistas",
+        "7 anuncios activos",
+        "Seguro de caución en 24 horas"
+      ],
+      "debilidades": [
+        "Tardan en devolver el depósito",
+        "Mucha rotación de asesores",
+        "Cobra 4% de comisión de venta"
+      ],
+      "como_ganarle": "No le pelees el alquiler rápido: pelealé el trato. «Un solo asesor de principio a fin» contra su rotación."
+    },
+    {
+      "id": "cuadra",
+      "amenaza": 4,
+      "posicionamiento": "La boutique que garantiza la venta en 60 días",
+      "fortalezas": [
+        "Garantía escrita de venta",
+        "Mejor nota después de Alero (4,6)",
+        "Carruseles de casos reales"
+      ],
+      "debilidades": [
+        "Pocas propiedades en alquiler",
+        "Apagó el anuncio de las visitas"
+      ],
+      "como_ganarle": "Si tenés casos de venta propios, mostralos con plazo y precio final: su garantía es una promesa, tus casos son una prueba."
+    },
+    {
+      "id": "chanar",
+      "amenaza": 3,
+      "posicionamiento": "El alquiler sin comisión para el inquilino",
+      "fortalezas": [
+        "Precio más bajo de la zona",
+        "Anuncios en Google"
+      ],
+      "debilidades": [
+        "No contesta los fines de semana",
+        "Avisos desactualizados",
+        "Nota en baja (4,1)"
+      ],
+      "como_ganarle": "Respondé en menos de una hora, también el sábado, y decilo."
+    },
+    {
+      "id": "cerro",
+      "amenaza": 2,
+      "posicionamiento": "El temporario como alternativa al alquiler de siempre",
+      "fortalezas": [
+        "420 mil vistas en un reel de rendimiento",
+        "21.900 seguidores"
+      ],
+      "debilidades": [
+        "Quejas de vecinos",
+        "Demora en liquidar"
+      ],
+      "como_ganarle": "Mostrale al propietario el alquiler tradicional con contrato a 3 años: menos rotación, cero ruidos."
+    },
+    {
+      "id": "faro",
+      "amenaza": 4,
+      "posicionamiento": "La red grande: marca, volumen y presupuesto",
+      "fortalezas": [
+        "11 anuncios activos",
+        "97 mil seguidores",
+        "Domina Google y las respuestas de IA"
+      ],
+      "debilidades": [
+        "Atención impersonal (la queja más repetida)",
+        "Nota 3,9"
+      ],
+      "como_ganarle": "Ganale por trato y por barrio: «te atiende siempre la misma persona, a 6 cuadras»."
+    }
+  ],
+  "oportunidades": [
+    {
+      "titulo": "Ser la inmobiliaria con trato personal en Palermo",
+      "evidencia": "La queja más repetida de Faro Sur es la atención impersonal y la de Vereda Norte es la rotación de asesores; tus reseñas elogian el trato personal (nota 4,7).",
+      "accion": "Poné el nombre y la cara del asesor en cada aviso y prometé «el mismo asesor de principio a fin». Usalo en el primer anuncio.",
+      "competidores": [
+        "faro",
+        "vereda"
+      ]
+    },
+    {
+      "titulo": "Contestar rápido los fines de semana",
+      "evidencia": "Casa Chañar bajó de 4,3 a 4,1 por no contestar WhatsApp los fines de semana; Cuadra Doce no anuncia ese horario.",
+      "accion": "Armá guardia de WhatsApp sábado y domingo de 10 a 18 y prometelo: «Te contestamos en una hora, también el sábado».",
+      "competidores": [
+        "chanar",
+        "cuadra"
+      ]
+    },
+    {
+      "titulo": "Contrarrestar a Faro Sur antes del 1 de diciembre",
+      "evidencia": "Faro Sur abre en Palermo Soho el 1 de diciembre y ya bajó su comisión de 3,5% a 3% (igual a la tuya).",
+      "accion": "Lanzá una campaña local a 1 km de tu oficina con tu caso de venta más rápido y tu nota de 4,7, antes de que abran.",
+      "competidores": [
+        "faro"
+      ]
+    }
+  ],
+  "angulos": [
+    {
+      "titulo": "Recorrido en video con el precio en pantalla",
+      "por_que": "El reel de Vereda Norte «3 departamentos por menos de $800.000» tiene 180 mil vistas y su anuncio de recorridos lleva más de dos meses prendido.",
+      "ejemplo": "Reel de 20 segundos: «2 ambientes en Palermo Soho por $790.000», con la llave y el balcón."
+    },
+    {
+      "titulo": "Casos reales con plazo y precio",
+      "por_que": "El carrusel de Cuadra Doce «Lo vendimos en 41 días» tiene 6.400 guardados.",
+      "ejemplo": "«Vendimos este 2 ambientes en 38 días y a 97% del precio publicado», con antes y después."
+    }
+  ],
+  "plan": [
+    {
+      "accion": "Prendé tu primer anuncio en Meta: recorrido en video de tu mejor 2 ambientes, a 1 km del local",
+      "por_que": "Vereda Norte tiene 7 anuncios activos, Faro Sur 11, y vos ninguno",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "plazo": "esta semana"
+    },
+    {
+      "accion": "Pedile una reseña en Google a cada cliente que cerró en los últimos 6 meses",
+      "por_que": "Tenés la mejor nota (4,7) pero 90 reseñas contra 326 de Vereda Norte",
+      "impacto": "alto",
+      "esfuerzo": "bajo",
+      "plazo": "esta semana"
+    },
+    {
+      "accion": "Armá guardia de WhatsApp los fines de semana y avisalo en tu ficha de Google",
+      "por_que": "La falta de respuesta bajó la nota de Casa Chañar",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "plazo": "este mes"
+    },
+    {
+      "accion": "Grabá 3 reels de recorrido y publicá 3 veces por semana",
+      "por_que": "Publicás 1 vez por semana y solo fotos; los reels de recorrido son lo que más vistas trae",
+      "impacto": "alto",
+      "esfuerzo": "medio",
+      "plazo": "este mes"
+    },
+    {
+      "accion": "Preparate para el 1 de diciembre con una campaña local y una oferta de tasación",
+      "por_que": "Faro Sur abre a 6 cuadras con comisión de 3%",
+      "impacto": "alto",
+      "esfuerzo": "medio",
+      "plazo": "este mes"
+    },
+    {
+      "accion": "Repetí este espionaje en 7 días",
+      "por_que": "Vereda Norte cambia anuncios todas las semanas y Faro Sur abre el 1 de diciembre",
+      "impacto": "medio",
+      "esfuerzo": "bajo",
+      "plazo": "esta semana"
+    }
+  ]
+}

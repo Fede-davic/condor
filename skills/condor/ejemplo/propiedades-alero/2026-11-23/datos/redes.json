@@ -1,0 +1,119 @@
+{
+  "area": "redes",
+  "fecha": "2026-11-23",
+  "resumen": "Vereda Norte creció 13,7% en una semana empujada por sus reels de recorrido; Cuadra Doce sigue con carruseles de casos de venta. Propiedades Alero publica una vez por semana y solo fotos.",
+  "perfiles": [
+    {
+      "competidor": "_vos",
+      "red": "instagram",
+      "url": "https://instagram.example/_vos",
+      "seguidores": 2960,
+      "publicaciones_por_semana": 1,
+      "formato_principal": "fotos",
+      "temas": [
+        "departamentos nuevos",
+        "barrio"
+      ]
+    },
+    {
+      "competidor": "vereda",
+      "red": "instagram",
+      "url": "https://instagram.example/vereda",
+      "seguidores": 14100,
+      "publicaciones_por_semana": 6,
+      "formato_principal": "reels",
+      "temas": [
+        "recorridos en video",
+        "consejos para inquilinos",
+        "barrio"
+      ],
+      "mejor_contenido": [
+        {
+          "descripcion": "Reel «3 departamentos en Palermo Hollywood por menos de $800.000»",
+          "metrica": "180 mil vistas",
+          "url": "https://instagram.example/reel/vn1"
+        }
+      ]
+    },
+    {
+      "competidor": "cuadra",
+      "red": "instagram",
+      "url": "https://instagram.example/cuadra",
+      "seguidores": 8900,
+      "publicaciones_por_semana": 4,
+      "formato_principal": "carruseles",
+      "temas": [
+        "casos de venta",
+        "tasaciones",
+        "inversión"
+      ],
+      "mejor_contenido": [
+        {
+          "descripcion": "Carrusel «Cómo vendimos este 2 ambientes en 41 días»",
+          "metrica": "6.400 guardados",
+          "url": "https://instagram.example/p/cd1"
+        }
+      ]
+    },
+    {
+      "competidor": "chanar",
+      "red": "instagram",
+      "url": "https://instagram.example/chanar",
+      "seguidores": 3150,
+      "publicaciones_por_semana": 2,
+      "formato_principal": "fotos",
+      "temas": [
+        "alquileres disponibles"
+      ]
+    },
+    {
+      "competidor": "cerro",
+      "red": "instagram",
+      "url": "https://instagram.example/cerro",
+      "seguidores": 21900,
+      "publicaciones_por_semana": 5,
+      "formato_principal": "reels",
+      "temas": [
+        "temporario",
+        "rendimientos",
+        "tours de deptos"
+      ],
+      "mejor_contenido": [
+        {
+          "descripcion": "Reel «Cuánto rinde un 2 ambientes en temporario»",
+          "metrica": "420 mil vistas",
+          "url": "https://instagram.example/reel/cc1"
+        }
+      ]
+    },
+    {
+      "competidor": "faro",
+      "red": "instagram",
+      "url": "https://instagram.example/faro",
+      "seguidores": 97100,
+      "publicaciones_por_semana": 7,
+      "formato_principal": "reels",
+      "temas": [
+        "propiedades destacadas",
+        "consejos para vender",
+        "equipo"
+      ]
+    }
+  ],
+  "hallazgos": [
+    {
+      "competidor": "vereda",
+      "titulo": "Sus reels de recorrido son lo que más vistas trae del rubro en Palermo",
+      "detalle": "El de 180 mil vistas muestra tres departamentos con precio en pantalla.",
+      "fuente": "https://instagram.example/reel/vn1",
+      "confianza": "alta"
+    }
+  ],
+  "no_encontrado": [
+    {
+      "competidor": "faro",
+      "que": "Vistas de sus reels",
+      "donde": "Instagram sin sesión no muestra métricas de todos"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "fecha": "2026-11-16",
+  "negocio": {
+    "nombre": "Propiedades Alero",
+    "rubro": "Inmobiliaria (venta y alquiler de departamentos)",
+    "descripcion": "Inmobiliaria boutique de Palermo: vende y alquila departamentos de 1 a 3 ambientes y administra alquileres. EJEMPLO INVENTADO.",
+    "web": "https://propiedadesalero.example",
+    "ubicacion": "Palermo, Ciudad de Buenos Aires, Argentina",
+    "pais": "AR",
+    "alcance": "local",
+    "publico": "Propietarios que quieren vender o alquilar, e inquilinos jóvenes de 25 a 40 años",
+    "oferta_principal": "Venta y alquiler de 2 ambientes en Palermo con administración",
+    "precio_referencia": "Comisión de venta 3% + IVA",
+    "moneda": "ARS",
+    "redes": {
+      "instagram": "https://instagram.example/propiedadesalero"
+    },
+    "interes": [
+      "precios",
+      "anuncios",
+      "reseñas"
+    ]
+  },
+  "competidores": [
+    {
+      "id": "vereda",
+      "nombre": "Vereda Norte Inmobiliaria",
+      "tipo": "directo",
+      "por_que": "Misma zona, mismo público, muy fuerte en alquileres y en reels",
+      "web": "https://veredanorte.example",
+      "ubicacion": "Palermo Hollywood",
+      "redes": {
+        "instagram": "https://instagram.example/veredanorte",
+        "tiktok": "https://tiktok.example/@veredanorte"
+      }
+    },
+    {
+      "id": "cuadra",
+      "nombre": "Cuadra Doce Propiedades",
+      "tipo": "directo",
+      "por_que": "Boutique de Palermo Soho con promesa agresiva de venta en 60 días",
+      "web": "https://cuadradoce.example",
+      "ubicacion": "Palermo Soho",
+      "redes": {
+        "instagram": "https://instagram.example/cuadradoce"
+      }
+    },
+    {
+      "id": "chanar",
+      "nombre": "Casa Chañar Inmuebles",
+      "tipo": "directo",
+      "por_que": "Inmobiliaria chica que compite con precio y publica en Google",
+      "web": "https://casachanar.example",
+      "ubicacion": "Palermo Viejo",
+      "redes": {
+        "instagram": "https://instagram.example/casachanar"
+      }
+    },
+    {
+      "id": "cerro",
+      "nombre": "Cerro Chico Inmuebles",
+      "tipo": "indirecto",
+      "por_que": "Administra alquileres temporarios: le saca departamentos al alquiler tradicional",
+      "web": "https://cerrochico.example",
+      "ubicacion": "Palermo y Recoleta",
+      "redes": {
+        "instagram": "https://instagram.example/cerrochico",
+        "tiktok": "https://tiktok.example/@cerrochico"
+      }
+    },
+    {
+      "id": "faro",
+      "nombre": "Faro Sur Propiedades",
+      "tipo": "referente",
+      "por_que": "La red más grande (42 sucursales): marca la comisión y el estilo del rubro",
+      "web": "https://farosur.example",
+      "ubicacion": "Nacional",
+      "redes": {
+        "instagram": "https://instagram.example/farosur",
+        "linkedin": "https://linkedin.example/company/farosur"
+      }
+    }
+  ]
+}
