@@ -89,6 +89,17 @@ Y además, cada área tiene su lista propia:
   "moneda": "ARS", "unidad": "taza", "condiciones": "Precio en local; en PedidosYa $4.800", "fecha": "2026-11-24", "fuente": "https://..." }
 ```
 
+Referencia de mercado (lista oficial, fabricante, prensa): no es un competidor. Va en la misma lista con `tipo`:
+
+```json
+{ "competidor": "_referencia", "tipo": "referencia", "referencia": "Lista oficial del fabricante (ejemplo), nov 2026", "producto": "Moto 110 cc 0 km (ejemplo)",
+  "categoria": "Moto 110 cc", "precio": 2450000, "moneda": "ARS", "fecha": "2026-11-20", "fuente": "https://..." }
+```
+
+El informe la rotula «referencia» y no la cuenta en el promedio ni en el KPI de portada «tu precio vs. la
+competencia», que usa solo competidores reales, la misma `categoria` y mínimo 2 precios comparables (si no, dice
+«sin datos suficientes»).
+
 `categoria` es el nombre **normalizado** para comparar entre competidores ("Flat white", "Plan básico",
 "Consulta inicial"). Todos los productos comparables tienen que usar exactamente la misma `categoria`. Incluí una
 fila con `"competidor": "_vos"` si la persona te dio su precio.

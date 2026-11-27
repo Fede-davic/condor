@@ -90,6 +90,16 @@ def fuente_ok(v, competidor):
     return es_url(v)
 
 
+def fuente_debil(v):
+    """True si la fuente es solo una búsqueda de Google o de Maps (no prueba el dato)."""
+    if not es_url(v):
+        return False
+    u = urlparse(v)
+    host, ruta = (u.hostname or "").lower(), u.path.lower()
+    es_google = host.startswith("google.") or ".google." in host or host == "google.com"
+    return es_google and (ruta.startswith("/search") or ruta.startswith("/maps/search"))
+
+
 def meses_de_antiguedad(fecha, hoy):
     try:
         d = date.fromisoformat(str(fecha)[:10])
@@ -117,7 +127,7 @@ def validar(corrida):
         ids.add(c.get("id"))
         if c.get("tipo") not in ("directo", "indirecto", "referente"):
             avisos.append(f"negocio.json: {c.get('id')} tiene tipo '{c.get('tipo')}' (directo, indirecto o referente)")
-    validos = ids | {"_vos"}
+    validos = ids | {"_vos", "_referencia"}  # _referencia: lista oficial, fabricante o prensa (solo en precios, tipo "referencia")
     try:
         hoy = date.fromisoformat(str(neg.get("fecha"))[:10])
     except ValueError:
@@ -137,6 +147,8 @@ def validar(corrida):
             if not fuente_ok(h.get("fuente"), h.get("competidor")):
                 errores.append(f"{donde}: fuente inválida {h.get('fuente')!r} en “{str(h.get('titulo'))[:60]}” "
                                f"(tiene que ser un link http(s) con dominio real; lo del dueño va como «{DUENO}»)")
+            elif fuente_debil(h.get("fuente")):
+                avisos.append(f"{donde}: fuente débil (solo una búsqueda de Google o Maps): {h.get('fuente')}")
         for lista in LISTAS[area]:
             for i, f in enumerate(datos.get(lista) or []):
                 donde = f"datos/{area}.json {lista}[{i}]"
@@ -155,6 +167,8 @@ def validar(corrida):
                 if not fuente_ok(f.get(campo), f.get("competidor")):
                     errores.append(f"{donde}: {campo} inválida {f.get(campo)!r} (link http(s) con dominio real; "
                                    f"lo del dueño va como «{DUENO}»)")
+                if fuente_debil(f.get(campo)):
+                    avisos.append(f"{donde}: fuente débil (solo una búsqueda de Google o Maps, no la página del dato): {f.get(campo)}")
                 if f.get("fecha"):
                     m = meses_de_antiguedad(f["fecha"], hoy)
                     if m is not None and m > 6:
@@ -166,6 +180,13 @@ def validar(corrida):
                 if lista == "precios" and f.get("moneda") is not None and not (
                         isinstance(f["moneda"], str) and MONEDA_OK.fullmatch(f["moneda"])):
                     errores.append(f"{donde}: 'moneda' tiene que ser un texto corto como ARS, USD o % (no {f['moneda']!r})")
+                if lista == "precios":
+                    if f.get("tipo") not in (None, "referencia"):
+                        avisos.append(f"{donde}: tipo '{f.get('tipo')}' no existe (solo «referencia», para listas oficiales, fabricante o prensa)")
+                    if f.get("competidor") == "_referencia" and f.get("tipo") != "referencia":
+                        errores.append(f"{donde}: competidor '_referencia' pide \"tipo\": \"referencia\"")
+                if lista == "reputacion" and f.get("cantidad") is None:
+                    avisos.append(f"{donde}: reseña sin cantidad (nota sin saber cuántas reseñas la sostienen)")
                 if lista == "reputacion" and f.get("escala") is not None and isinstance(f["escala"], (int, float)) \
                         and not isinstance(f["escala"], bool) and f["escala"] <= 0:
                     errores.append(f"{donde}: 'escala' tiene que ser mayor que 0")

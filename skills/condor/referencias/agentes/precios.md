@@ -25,11 +25,34 @@
 ## Dónde mirar, por orden
 
 1. Página de precios, tienda online o menú en la web.
-2. Marketplaces y apps: Mercado Libre, Amazon, Tiendanube, PedidosYa, Rappi, Uber Eats, Booking, Airbnb, Doctoralia,
+2. Marketplaces y apps: Mercado Libre (con el navegador del usuario; ver plan B abajo), Amazon, Tiendanube, PedidosYa, Rappi, Uber Eats, Booking, Airbnb, Doctoralia,
    App Store y Google Play (precios de suscripción). Ahí casi siempre está el precio aunque la web no lo muestre.
 3. Google Shopping o la búsqueda "<competidor> precio <producto>".
 4. Fotos del menú o la lista de precios en Google Maps y destacadas de Instagram (con navegador).
 5. Notas, comparadores y reseñas que mencionen precios (confianza media, con fecha).
+
+## Referencias de mercado (no son competidores)
+
+Una lista oficial, un precio de fabricante o una nota de prensa con la lista de precios **no es un competidor**:
+sirve para ubicar el mercado, no para decir «sos más caro que ellos». Se carga en `precios` con
+`"tipo": "referencia"`, `"competidor": "_referencia"` y `"referencia": "Lista oficial <marca>, <mes año>"`. El informe
+la muestra rotulada «referencia» y **no la cuenta** en el promedio ni en el KPI «tu precio vs. la competencia». Ese KPI
+se calcula solo con competidores reales, el mismo producto (misma `categoria`) y al menos 2 precios comparables.
+
+## Por rubro
+
+- **Autos y motos:** Mercado Libre Autos o Motos (navegador del usuario), buscadores de concesionarios oficiales de
+  marca, listas de precio del fabricante y notas de prensa con lista oficial (esas dos últimas son referencia).
+- **Escuelas deportivas y clubes:** cuota mensual por disciplina en Instagram (posteos y destacadas, con fecha), web y
+  Facebook.
+- **Tienda online / e-commerce:** Tiendanube, Shopify, Mercado Libre e Instagram Shopping; mismos 5 productos en todos.
+
+## Plan B de Mercado Libre
+
+Da 403 por `WebFetch` y falló también con Playwright (26/11/2026). Primero, el navegador del usuario (Claude in
+Chrome). Si no hay: buscá en Google `site:mercadolibre.com.ar <producto>`, cargá lo que muestre el resumen con
+`confianza: "baja"` y «no verificado» en `condiciones`; o dejá el link para que la persona lo abra. Nunca inventes un
+precio que no viste.
 
 ## Si no publican precios
 

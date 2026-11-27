@@ -77,9 +77,16 @@ tiene las URLs que se verificaron y las que bloquean la lectura automática (par
 puede traer Cóndor (en una prueba real, sin navegador faltaron los anuncios, las quejas y casi todos los precios):
 
 - **Con navegador** (Claude in Chrome, Playwright MCP o el del escritorio):
-  - **Quejas:** reseñas de Google Maps ordenadas por «más baja».
-  - **Anuncios:** biblioteca de anuncios de Meta (país AR, solo activos); «Comenzó a circular el…» da los días.
-  - **Precios:** Google Maps (fotos de menú) y las apps de delivery.
+  - **Quejas:** solo con el navegador **del usuario** (Claude in Chrome, con su sesión de Google) se abre la
+    pestaña «Reseñas» de Google Maps y se ordena por «Más bajas». Un navegador sin sesión (Playwright) ve una «vista
+    limitada» sin pestaña de reseñas: si pasa, decilo en el informe y usá las alternativas marcadas (reseñas que
+    muestre el buscador, Tripadvisor, Restaurant Guru, recomendaciones de Facebook, reputación de Mercado Libre).
+    **Nunca prometas quejas de Maps sin haberlas leído.**
+  - **Anuncios:** biblioteca de anuncios de Meta (país AR, solo activos); «En circulación desde el…» (antes
+    «Comenzó a circular el…»; aceptá los dos) da los días. Solo cuenta el anuncio cuyo anunciante coincide con el
+    competidor.
+  - **Precios:** Google Maps (fotos de menú), las apps de delivery y, en autos y motos, Mercado Libre con el
+    navegador del usuario (si falla, plan B en `referencias/agentes/precios.md`).
 - **Sin navegador:** decile al dueño **al empezar, en una frase**, qué vas a traer y qué no. Por ejemplo: «No tengo
   navegador: te traigo competidores, redes, notas de reseñas y los precios que se vean en la web; los anuncios activos
   y parte de las quejas y de los precios no los puedo ver, te dejo el link para abrirlos». Las quejas salen de

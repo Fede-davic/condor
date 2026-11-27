@@ -17,16 +17,16 @@ devolvió 403 o vacío a la lectura automática (no quiere decir que esté caíd
 | Linktree | `https://linktr.ee/<usuario>` | Sirve | Links de la bio: carta, WhatsApp, reservas |
 | Restaurant Guru | `https://restaurantguru.com/` | Sirve | Notas, cantidad de reseñas y a veces la carta con precios |
 | Tripadvisor | `https://www.tripadvisor.com.ar/` | Sirve | Notas y reseñas legibles. Suelen mostrar lo positivo: para las quejas, Google Maps con navegador |
-| Google Maps | `https://www.google.com/maps` | Carga vacía (JavaScript) | **Navegador** (probado con Playwright): abre la ficha; ordenar reseñas por «más baja» para las quejas. Con `WebFetch` no se ven resultados ni reseñas |
+| Google Maps | `https://www.google.com/maps` | Carga vacía (JavaScript) | **Navegador del usuario con su sesión** (Claude in Chrome): pestaña Reseñas, ordenar por «Más bajas». Playwright sin sesión (26/11) abre la ficha pero en **«vista limitada», sin pestaña de reseñas: 0 quejas**. Con `WebFetch` no se ve nada |
 | Zonaprop | `https://www.zonaprop.com.ar/` | **Bloquea (403)** | Navegador o el link directo de cada aviso |
-| Mercado Libre y Mercado Libre Autos | `https://www.mercadolibre.com.ar/` · `https://autos.mercadolibre.com.ar/` | **Bloquea (403)** | Navegador. No se agregan más URLs hasta poder abrirlas |
+| Mercado Libre y Mercado Libre Autos | `https://www.mercadolibre.com.ar/` · `https://autos.mercadolibre.com.ar/` | **Bloquea (403) por `WebFetch`; falla también con Playwright (26/11)** | Navegador del usuario (Claude in Chrome). **Plan B:** buscador de Google con `site:mercadolibre.com.ar <producto>` y el resumen marcado «no verificado», o dejar el link para que lo abra la persona. No se agregan más URLs hasta poder abrirlas |
 | PedidosYa | `https://www.pedidosya.com.ar/` | **Bloquea (403) sin navegador** | Navegador |
 | Queresto | `https://www.queresto.com/` | **Bloquea (403) sin navegador** | Navegador |
 | Vía País | `https://www.viapais.com.ar/` | **Bloquea (403) sin navegador** | Navegador |
 
 Resumen de la prueba real (cafetería en Nueva Córdoba, 26/11/2026, sin navegador): trajeron bien Instagram,
 Tripadvisor y Restaurant Guru; no trajeron la biblioteca de Meta (403), PedidosYa, Queresto ni Vía País (403) ni Rappi
-(vacío). Con Playwright, Google Maps abre la ficha y la biblioteca de Meta muestra los anuncios activos.
+(vacío). Con Playwright, la biblioteca de Meta muestra los anuncios activos con su fecha (77 anuncios en una prueba con una agencia de motos de Córdoba, 26/11); Google Maps abre la ficha pero en vista limitada (sin reseñas) y Mercado Libre falló.
 
 Regla del repositorio: una fuente nueva entra a esta tabla solo si se abrió con `WebFetch` y se anotó la fecha.
 
@@ -55,8 +55,14 @@ HubSpot, Klaviyo, Mailchimp, Intercom, WhatsApp, Calendly, Mercado Pago, Stripe,
 
 ## Precios
 
-Su web y tienda, Linktree de su bio, Mercado Libre, Amazon, Google Shopping, apps de delivery (PedidosYa, Rappi, Uber Eats), Booking y
-Airbnb, App Store y Google Play, Doctoralia, portales inmobiliarios. Fotos de menú en Google Maps (navegador).
+Su web y tienda, Linktree de su bio, Mercado Libre (navegador del usuario; plan B abajo), Amazon, Google Shopping, apps de delivery
+(PedidosYa, Rappi, Uber Eats), Booking y Airbnb, App Store y Google Play, Doctoralia, portales inmobiliarios. Fotos de menú en Google Maps
+(navegador). Autos y motos: buscadores de concesionarios oficiales de marca, listas de precio del fabricante y notas de prensa con la lista
+oficial: van como **referencia de mercado**, no como competidor (`tipo: "referencia"`). Tiendanube, Shopify e Instagram Shopping para
+tiendas online; Instagram, web y Facebook para las cuotas de escuelas deportivas y clubes.
+
+**Plan B de Mercado Libre:** buscar en Google `site:mercadolibre.com.ar <producto>`, usar lo que muestre el resumen con `confianza: "baja"` y
+«no verificado» en `condiciones`, o dejar el link para que la persona lo abra.
 
 ## Redes
 
@@ -70,9 +76,10 @@ Airbnb, App Store y Google Play, Doctoralia, portales inmobiliarios. Fotos de me
 
 ## Reseñas
 
-Google Maps (búsqueda web para nota y cantidad; navegador ordenando por «más baja», o Apify "Google Maps Reviews
-Scraper", para leer las quejas), Tripadvisor y Restaurant Guru (sin navegador, pero suelen mostrar solo lo positivo),
-Trustpilot (`https://www.trustpilot.com/review/<dominio>`), Mercado Libre, TripAdvisor, Booking, G2, Capterra,
+Google Maps (búsqueda web para nota y cantidad; para leer las quejas, el navegador **del usuario con su sesión**
+ordenando por «Más bajas», o Apify "Google Maps Reviews Scraper". Sin sesión sale la «vista limitada» sin reseñas: se
+dice en el informe y se usan alternativas marcadas), Tripadvisor y Restaurant Guru (sin navegador, pero suelen mostrar
+solo lo positivo), recomendaciones de Facebook, reputación del vendedor en Mercado Libre, Trustpilot (`https://www.trustpilot.com/review/<dominio>`), Mercado Libre, TripAdvisor, Booking, G2, Capterra,
 App Store, Google Play, Doctoralia, Reclame Aqui, Reddit (`site:reddit.com "<nombre>"`), foros del rubro.
 
 ## Movimientos

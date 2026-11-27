@@ -17,8 +17,14 @@ lupa los que llevan más de 30 días.
 1. **Meta (Facebook e Instagram).** Biblioteca de anuncios:
    `https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=<PAIS>&q=<nombre>&search_type=keyword_unordered&media_type=all`
    Buscá por el nombre de la página, elegí la página correcta y quedate con su vista (`view_all_page_id=...`). Cada
-   anuncio muestra "Comenzó a circular el…", las plataformas y cuántas versiones tiene. `<PAIS>` es el código de
-   `negocio.pais` (AR, MX, ES, CO, CL, US…); si venden a varios países, `ALL`.
+   anuncio muestra «En circulación desde el…» (hasta hace poco decía «Comenzó a circular el…»: aceptá los dos), las
+   plataformas y cuántas versiones tiene. `<PAIS>` es el código de `negocio.pais` (AR, MX, ES, CO, CL, US…); si
+   venden a varios países, `ALL`.
+
+   **Regla de atribución (probada el 26/11/2026):** la búsqueda por palabra trae anunciantes de todo el país y de
+   otros rubros. **Solo cuenta un anuncio cuyo anunciante (el nombre de la página) coincide con el competidor.**
+   Si podés, entrá por el id de su página (`view_all_page_id=<id>`) y verificá la ciudad o el teléfono en el
+   anuncio o en la página. Los anuncios que no se pueden atribuir con seguridad **se descartan** (no se cargan).
 2. **Google (búsqueda, YouTube, Display).** Centro de transparencia:
    `https://adstransparency.google.com/?region=<PAIS>&domain=<dominio>` o buscando el anunciante por nombre.
    Muestra los anuncios con fecha de primera y última vez visto.
@@ -39,7 +45,8 @@ página del anunciante si el anuncio no tiene link propio).
 Si un competidor tiene muchos, quedate con los 5 a 8 más antiguos y con los más nuevos (los nuevos muestran qué
 están probando ahora). En `bibliotecas` anotá cuántos activos tiene en total cada plataforma.
 
-Una promo en un anuncio también lleva «desde cuándo»: es el «Comenzó a circular el…» de Meta.
+Una promo en un anuncio también lleva «desde cuándo»: es el «En circulación desde el…» de Meta (o «Comenzó a
+circular el…», el texto anterior).
 
 ## Si no podés abrir las bibliotecas
 

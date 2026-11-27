@@ -115,11 +115,14 @@ precios, pero **no** trajo los anuncios, las quejas ni la mayoría de los precio
 
 **Con navegador** (Claude in Chrome, Playwright MCP o el del escritorio):
 
-- **Quejas:** reseñas de Google Maps ordenadas por «más baja».
-- **Anuncios:** biblioteca de anuncios de Meta (país AR, activos), con «Comenzó a circular el…» para saber cuántos días
+- **Quejas:** reseñas de Google Maps ordenadas por «Más bajas», con el navegador tuyo y tu sesión de Google (sin sesión
+  Google muestra una vista limitada sin reseñas).
+- **Anuncios:** biblioteca de anuncios de Meta (país AR, activos), con «En circulación desde el…» para saber cuántos días
   lleva cada uno.
 - **Precios:** Google Maps y las apps de delivery (PedidosYa, Queresto, Vía País y Rappi dan 403 o vienen vacías sin
   navegador).
+
+Probado el 26/11/2026: con navegador trae los anuncios activos de Meta con su fecha; Mercado Libre y las reseñas de Google Maps pueden necesitar el Chrome del usuario con su sesión (Claude in Chrome).
 
 **Sin navegador**, Cóndor te avisa al empezar, en una frase, qué te va a traer y qué no. Las quejas las saca de
 Tripadvisor, Restaurant Guru y las reseñas que muestre el buscador. De los anuncios te deja el link directo a la

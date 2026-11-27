@@ -7,7 +7,7 @@
       "name": "condor",
       "source": "./",
       "description": "Cóndor: agente que espía a tu competencia: precios, anuncios activos, redes, reseñas, búsquedas y movimientos, con fuente y fecha. Para cualquier rubro, con fuentes argentinas.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "productivity"
     }
   ]
