@@ -1,15 +1,24 @@
 # Cóndor
 
-**Contale a Claude de qué es tu negocio y te trae lo que hace tu competencia hoy.**
+**El agente gratis que espía a tu competencia y te dice cómo ganarle.**
 
-Cóndor es una skill de Claude que espía a tu competencia, pero solo con lo que ellos ya hicieron público. Le decís qué
-vendés y dónde (o le pasás tu web). Encuentra a tus competidores, manda **7 espías en paralelo** y te arma un informe
-con sus precios, sus anuncios, sus redes, lo que dicen sus clientes y lo que están por hacer. Al final te dice **qué
-hacer vos esta semana**.
+[![Descargar](https://img.shields.io/badge/descargar-condor.zip-2b6ca3)](https://github.com/Fede-davic/condor/releases/latest/download/condor.zip)
+[![Descargas](https://img.shields.io/github/downloads/Fede-davic/condor/total?label=descargas&color=17456d)](https://github.com/Fede-davic/condor/releases)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-8fc1ea)](LICENSE)
+[![Guía paso a paso](https://img.shields.io/badge/gu%C3%ADa-paso%20a%20paso-0b1520)](https://claude.ai/artifact/RUECXB3mbt7KagzPpi6MbG)
 
-Sirve para cualquier rubro: inmobiliaria, cafetería, concesionaria, estudio contable, clínica, gimnasio, tienda online,
-agencia. Trae fuentes argentinas (Mercado Libre, Google Maps, Zonaprop, Argenprop, PedidosYa, Rappi, Instagram y la
-Biblioteca de anuncios de Meta).
+Le contás qué vendés, a cuánto y dónde. Cóndor encuentra a tus competidores y revisa 7 frentes: **precios producto por
+producto, promociones, anuncios activos (y desde cuándo), reseñas y quejas, redes, búsquedas en Google y movimientos**.
+Te entrega un informe con cada dato y su link, y un **plan para ganarles esta semana**. Sirve para cualquier rubro, con
+fuentes argentinas (Google Maps, Instagram, Mercado Libre, portales, apps de delivery y la Biblioteca de anuncios de Meta).
+
+## Empezá en 1 minuto
+
+| Dónde lo usás | Qué hacés |
+| --- | --- |
+| **claude.ai** (cualquier plan) | Bajá [condor.zip](https://github.com/Fede-davic/condor/releases/latest/download/condor.zip) → Customize → Skills → Upload a skill → «Usá Cóndor» |
+| **Claude Code** | `/plugin marketplace add Fede-davic/condor` y `/plugin install condor@davic-systems` |
+| **ChatGPT o Gemini** | Armá el pedido con tus datos en [la guía](https://claude.ai/artifact/RUECXB3mbt7KagzPpi6MbG) y pegalo |
 
 ![Portada del informe](docs/portada.png)
 
@@ -167,6 +176,7 @@ MIT. Usala, adaptala y compartila.
 
 ---
 
-Hecho por **DAVIC SYSTEMS**: sistemas a medida para pymes.
+Hecho por **Fede Davicino** · [DAVIC Systems](https://www.instagram.com/fededavicino.ia/): sistemas a medida e IA para pymes.
+¿Querés que tu negocio responda, venda y cobre solo? Escribime **AUDITORÍA** en [Instagram](https://www.instagram.com/fededavicino.ia/).
 
 Basado en Falcon de NodeStudio (MIT)
