@@ -7,8 +7,8 @@
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-8fc1ea)](LICENSE)
 [![Guía paso a paso](https://img.shields.io/badge/gu%C3%ADa-paso%20a%20paso-0b1520)](https://claude.ai/artifact/RUECXB3mbt7KagzPpi6MbG)
 
-Le contás qué vendés, a cuánto y dónde. Cóndor encuentra a tus competidores y revisa 7 frentes: **precios producto por
-producto, promociones, anuncios activos (y desde cuándo), reseñas y quejas, redes, búsquedas en Google y movimientos**.
+Le contás qué vendés, a cuánto y dónde. Cóndor encuentra a tus competidores y revisa 7 frentes: **su oferta, precios producto por
+producto y promociones, anuncios activos (y desde cuándo), reseñas y quejas, redes, búsquedas en Google y movimientos**.
 Te entrega un informe con cada dato y su link, y un **plan para ganarles esta semana**. Sirve para cualquier rubro, con
 fuentes argentinas (Google Maps, Instagram, Mercado Libre, portales, apps de delivery y la Biblioteca de anuncios de Meta).
 
@@ -156,12 +156,12 @@ tu negocio ──► Claude encuentra a la competencia ──► negocio.json
 ```
 
 - `skills/condor/SKILL.md`: el agente principal, paso a paso.
-- `referencias/agentes/`: las instrucciones de cada espía.
-- `referencias/rubros.md`: dónde buscar a la competencia en cada rubro (incluye una sección de Argentina).
-- `referencias/fuentes.md`: las fuentes públicas, cuáles se verificaron y cuáles bloquean la lectura automática.
-- `scripts/huella.py`: saca de una web sus redes, su tecnología y si tiene píxeles de anuncios.
-- `scripts/armar_informe.py`: valida que cada dato tenga fuente y arma el informe.
-- `scripts/comparar.py`: compara dos corridas y detecta qué cambió.
+- `skills/condor/referencias/agentes/`: las instrucciones de cada espía.
+- `skills/condor/referencias/rubros.md`: dónde buscar a la competencia en cada rubro (incluye una sección de Argentina).
+- `skills/condor/referencias/fuentes.md`: las fuentes públicas, cuáles se verificaron y cuáles bloquean la lectura automática.
+- `skills/condor/scripts/huella.py`: saca de una web sus redes, su tecnología y si tiene píxeles de anuncios.
+- `skills/condor/scripts/armar_informe.py`: valida que cada dato tenga fuente y arma el informe.
+- `skills/condor/scripts/comparar.py`: compara dos corridas y detecta qué cambió.
 
 ## Reglas de juego
 
