@@ -63,6 +63,8 @@ h1,h2,h3,h4{margin:0;line-height:1.15;letter-spacing:-.02em}
 .kpi .sb{font-size:13px;color:var(--gris);line-height:1.35}
 .kpi .sb b{font-size:inherit;font-weight:800;letter-spacing:0;color:var(--tinta);line-height:inherit}
 .kpi.bajo>b{color:var(--verde)}.kpi.alto>b{color:var(--rojo)}
+.kpi.t>b{font-size:clamp(22px,2.3vw,30px);line-height:1.15;margin:2px 0 4px;overflow-wrap:anywhere}
+.kpi.t .sb+.sb{margin-top:6px;color:var(--tinta)}
 .semana{margin-top:16px;background:linear-gradient(120deg,#0c2c4a,#17456d 60%,#1f5a8f);color:var(--papel);border-radius:18px;padding:20px 22px 22px;position:relative;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .semana::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 240px at 100% -20%,rgba(43,108,163,.5),transparent 70%);pointer-events:none}
 .semana>*{position:relative}
@@ -146,6 +148,8 @@ ul.lista li{margin:3px 0}
 .tabla tr.vos td{background:var(--pastel);font-weight:600}
 .tabla tr.vos td:first-child{box-shadow:inset 4px 0 0 var(--acento)}
 .envolver{overflow-x:auto;border-radius:16px}
+.tabla.tb td{vertical-align:top}
+.tabla.tb td.vos-c{background:var(--pastel)}
 .grupo-precio{margin-bottom:26px}
 .grupo-precio h3{font-size:18px;margin:0 0 10px;display:flex;gap:6px 12px;align-items:baseline;flex-wrap:wrap}
 .grupo-precio h3 small{font:13px var(--sans);color:var(--gris);font-weight:400}
@@ -308,6 +312,13 @@ footer a{color:var(--profundo);font-weight:700}
   .tabla.pr td{border:0;padding:5px 12px;background:none!important}
   .tabla.pr td:first-child{box-shadow:none!important}
   .tabla.pr tr.vos{background:var(--pastel);box-shadow:inset 4px 0 0 var(--acento)}
+  /* tabla «Vos contra ellos»: cada indicador pasa a ser una ficha */
+  .tabla.tb,.tabla.tb tbody,.tabla.tb tr,.tabla.tb td{display:block;width:100%}
+  .tabla.tb thead{display:none}
+  .tabla.tb tr{padding:10px 4px;border-bottom:1px solid var(--linea)}
+  .tabla.tb tr:last-child{border-bottom:0}
+  .tabla.tb td{border:0;padding:5px 12px;background:none!important}
+  .tabla.tb td[data-l]::before{content:attr(data-l);display:block;font:700 10.5px var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--gris)}
 }
 @media print{
   .barra{display:none}
@@ -372,10 +383,10 @@ function seccion(id, n, titulo, bajada, cuerpo, area) {
   return `<section id="${id}"><div class="cab"><span class="n">${n}</span><h2>${titulo}</h2>${bajada ? `<p>${bajada}</p>` : ""}</div>${res}${cuerpo}</section>`;
 }
 
-function hallazgos(area) {
+function hallazgos(area, titulo) {
   const hs = lst(area, "hallazgos").filter(h => pasa(h.competidor));
   if (!hs.length) return "";
-  return `<div class="hallazgos"><h3>Otros hallazgos</h3>${hs.map(h => `
+  return `<div class="hallazgos"><h3>${esc(titulo || "Otros hallazgos")}</h3>${hs.map(h => `
     <div class="hall"><div>${tag(h.competidor)}</div><div><b>${esc(h.titulo)}</b></div><div>${h.confianza ? `<span class="etq ${h.confianza === "alta" ? "baja" : h.confianza === "baja" ? "alta" : "media"}">${esc(h.confianza)}</span> ` : ""}${fuente(h.fuente)}${viejo(h.fecha)}</div>
     ${h.detalle ? `<div class="d">${esc(h.detalle)}</div>` : ""}</div>`).join("")}</div>`;
 }
@@ -409,27 +420,36 @@ function kpiPrecio(m) {
     <span class="sb">${txt} · ${num(m.ndif)} ${m.ndif === 1 ? "producto" : "productos"}</span></div>`;
 }
 
-function portada() {
-  const comps = N.competidores || [], m = metricas();
-  const directos = comps.filter(c => c.tipo === "directo").length;
-  const concl = (S.conclusiones || []).slice(0, 3);
-  const plan = planOrdenado(), sem = plan.filter(x => x.plazo === "esta semana");
-  const lista = (sem.length >= 3 ? sem : sem.concat(plan.filter(x => x.plazo !== "esta semana"))).slice(0, 3);
+/* Los 4 KPIs de la portada salen del tablero del rubro (sintesis.json → tablero): tu valor contra el de ellos y la lectura. */
+const kpiTablero = t => `<div class="kpi t"><span class="et">${esc(t.indicador)}</span><b>${esc(t.vos)}</b>
+  <span class="sb">contra <b>${esc(t.competencia)}</b> en la competencia</span><span class="sb">${esc(t.lectura)}</span></div>`;
+
+function kpisViejos(comps, m, directos) {
   const notaTxt = m.notaC == null ? "—" : num(Math.round(m.notaC * 10) / 10);
-  document.getElementById("portada").innerHTML = `
-    <div class="top"><div class="marca"><i></i>Cóndor <span>· DAVIC SYSTEMS</span></div>
-      <span class="pildora">Confidencial · ${esc(N.fecha)}${D.cambios ? " · vigilancia" : ""}</span></div>
-    <h1>Lo que tu competencia hace hoy, <em>${esc(NEG.nombre || "")}</em></h1>
-    <div class="sub">${esc([NEG.rubro, NEG.ubicacion].filter(Boolean).join(" · "))} — ${fechaLarga(N.fecha)}</div>
-    <div class="t-grid">
-      <div class="concl">${concl.map((c, i) => `<div class="conc"><span class="n">${String(i + 1).padStart(2, "0")}</span><p>${esc(c)}</p></div>`).join("")}</div>
-      <div class="kpis">
-        <div class="kpi"><span class="et">Competidores</span><b>${num(comps.length)}</b><span class="sb">${directos ? `${num(directos)} ${directos === 1 ? "directo" : "directos"} · ` : ""}${num((D.estadisticas || {}).datos)} datos de ${num((D.estadisticas || {}).fuentes)} fuentes</span></div>
+  return `<div class="kpi"><span class="et">Competidores</span><b>${num(comps.length)}</b><span class="sb">${directos ? `${num(directos)} ${directos === 1 ? "directo" : "directos"} · ` : ""}${num((D.estadisticas || {}).datos)} datos de ${num((D.estadisticas || {}).fuentes)} fuentes</span></div>
         ${kpiPrecio(m)}
         <div class="kpi"><span class="et">Anuncios activos</span><b>${m.activos ? num(m.activos) : "—"}</b><span class="sb">de la competencia, hoy${m.activos ? "" : " (sin datos)"}</span></div>
         <div class="kpi"><span class="et">Nota promedio</span><b>${notaTxt}<small>/ 5</small></b>
           ${m.notaC == null ? "" : `<span class="estrellas" style="--w:${pct(m.notaC / 5 * 100)}%" aria-hidden="true"><i></i></span>`}
-          <span class="sb">${m.notaV != null ? `la tuya: <b>${esc(num(Math.round(m.notaV * 10) / 10))}</b> · ` : ""}${num(m.nnc)} ${m.nnc === 1 ? "competidor" : "competidores"}</span></div>
+          <span class="sb">${m.notaV != null ? `la tuya: <b>${esc(num(Math.round(m.notaV * 10) / 10))}</b> · ` : ""}${num(m.nnc)} ${m.nnc === 1 ? "competidor" : "competidores"}</span></div>`;
+}
+
+function portada() {
+  const comps = N.competidores || [], m = metricas();
+  const directos = comps.filter(c => c.tipo === "directo").length;
+  const tab = (S.tablero || []).filter(t => t && typeof t === "object").slice(0, 4);
+  const concl = (S.conclusiones || []).slice(0, 3);
+  const plan = planOrdenado(), sem = plan.filter(x => x.plazo === "esta semana");
+  const lista = (sem.length >= 3 ? sem : sem.concat(plan.filter(x => x.plazo !== "esta semana"))).slice(0, 3);
+  document.getElementById("portada").innerHTML = `
+    <div class="top"><div class="marca"><i></i>Cóndor <span>· DAVIC SYSTEMS</span></div>
+      <span class="pildora">Confidencial · ${esc(N.fecha)}${D.cambios ? " · vigilancia" : ""}</span></div>
+    <h1>Lo que tu competencia hace hoy, <em>${esc(NEG.nombre || "")}</em></h1>
+    <div class="sub">${esc([NEG.rubro, NEG.ubicacion].filter(Boolean).join(" · "))} — ${fechaLarga(N.fecha)} · ${num(comps.length)} ${comps.length === 1 ? "competidor" : "competidores"}${tab.length ? ` · ${num((D.estadisticas || {}).datos)} datos de ${num((D.estadisticas || {}).fuentes)} fuentes` : ""}</div>
+    <div class="t-grid">
+      <div class="concl">${concl.map((c, i) => `<div class="conc"><span class="n">${String(i + 1).padStart(2, "0")}</span><p>${esc(c)}</p></div>`).join("")}</div>
+      <div class="kpis">
+        ${tab.length ? tab.map(kpiTablero).join("") : kpisViejos(comps, m, directos)}
       </div>
     </div>
     ${lista.length ? `<div class="semana"><div class="cab-s"><h2>${sem.length ? "Qué hacer esta semana" : "Qué hacer primero"}</h2><a href="#plan">Ver el plan completo ↓</a></div>
@@ -465,6 +485,18 @@ function sCambios() {
   if (!items.length) return "";
   return seccion("cambios", "02", "Qué cambió desde la última vez", `Comparado con la corrida del ${fechaLarga(c.desde)}.`,
     `<div class="tarjeta">${items.map(i => `<div class="cambio"><span class="etq ${esc(i.importancia)}">${esc(i.importancia)}</span><div>${(COMP[i.competidor] && String(i.texto).includes(COMP[i.competidor].nombre)) ? "" : tag(i.competidor) + " &nbsp;"}${esc(i.texto)}${i.fuente ? fuente(i.fuente) : ""}</div></div>`).join("")}</div>`);
+}
+
+/* «Vos contra ellos»: el tablero completo. Si el rubro no compara precios (no hay filas en precios), el detalle por competidor que midió ese espía va acá. */
+function sTablero() {
+  const t = (S.tablero || []).filter(x => x && typeof x === "object");
+  if (!t.length) return "";
+  const fu = x => (Array.isArray(x.fuentes) ? x.fuentes : x.fuente ? [x.fuente] : []).map((u, i) => fuente(u, "fuente " + (i + 1) + " ↗")).join(" ");
+  const detalle = lst("precios", "precios").length ? "" : hallazgos("precios", "Detalle por competidor");
+  return seccion("contra", "", "Vos contra ellos", "Los indicadores que mandan en tu rubro, medidos igual para vos y para cada competidor. «Competencia» es la mediana (y el rango) de los que se pueden medir igual que vos; los que no, figuran en «Lo que no pudimos ver».", `
+    <div class="envolver"><table class="tabla tb"><thead><tr><th style="width:20%">Indicador</th><th style="width:17%">Vos</th><th style="width:19%">Competencia</th><th>Qué significa</th><th>Fuentes</th></tr></thead><tbody>
+    ${t.map(x => `<tr><td data-l="Indicador"><b>${esc(x.indicador)}</b></td><td data-l="Vos" class="vos-c"><span class="pr-v">${esc(x.vos)}</span></td><td data-l="Competencia">${esc(x.competencia)}</td><td data-l="Qué significa">${esc(x.lectura)}</td><td data-l="Fuentes">${fu(x)}</td></tr>`).join("")}
+    </tbody></table></div>` + detalle);
 }
 
 function sPlan() {
@@ -513,8 +545,9 @@ function sCompetidores() {
 }
 
 function sPrecios() {
+  /* Solo si el rubro compara precios (hay filas de precio). Si no, el espía de precios midió otros indicadores y salen en «Vos contra ellos». */
+  if (!lst("precios", "precios").length) return "";
   const ps = lst("precios", "precios").filter(p => pasa(p.competidor));
-  if (!ps.length && !lst("precios", "hallazgos").length) return "";
   const grupos = {};
   ps.forEach(p => { const k = (p.categoria || p.producto || "Otros").trim(); (grupos[k] = grupos[k] || []).push(p); });
   const html = Object.entries(grupos).map(([k, filas]) => {
@@ -564,7 +597,7 @@ function sAnuncios() {
       <b>${typeof b.activos === "number" ? num(b.activos) : "?"}</b><span class="src">activos</span>
       ${b.url ? enlace(b.url, b.verificado === false ? "abrir y revisar ↗" : "ver biblioteca ↗", "boton") || `<span class="src">${esc(b.url)}</span>` : ""}</div>`).join("")}</div>` : "";
   const cards = an.length ? `<div class="linea-a">${an.map(a => `<div class="tarjeta anuncio" style="--c:${col(a.competidor)}">
-      <div class="arriba"><div>${tag(a.competidor)}<div class="meta" style="margin-top:6px"><span class="etq">${esc(PLAT[a.plataforma] || a.plataforma || "")}</span>${a.formato ? `<span class="etq">${esc(a.formato)}</span>` : ""}</div></div>
+      <div class="arriba"><div>${tag(a.competidor)}<div class="meta" style="margin-top:6px"><span class="etq">${esc(PLAT[a.plataforma] || a.plataforma || "")}</span>${a.formato ? `<span class="etq">${esc(a.formato)}</span>` : ""}${a.publico ? `<span class="etq">busca ${esc(a.publico)}</span>` : ""}</div></div>
         ${a.d != null ? `<div class="dias ${a.d >= 30 ? "fuego" : ""}"><b>${num(a.d)}</b><span>días activo</span></div>` : ""}</div>
       ${a.d != null ? `<div class="pista-d ${a.d >= 30 ? "fuego" : ""}"><i class="fill" style="--w:${Math.max(2, pct(a.d / maxd * 100))}%"></i></div>` : ""}
       ${a.d >= 30 ? `<div class="ganador">● Lleva más de un mes: probablemente le funciona</div>` : ""}
@@ -679,10 +712,10 @@ function animar() {
 }
 addEventListener("beforeprint", () => document.querySelectorAll(".rv").forEach(e => e.classList.add("in")));
 
-const SECCIONES = [["resumen","Resumen"],["cambios","Cambios"],["plan","Plan"],["oportunidades","Oportunidades"],["competidores","Competidores"],["precios","Precios"],["anuncios","Anuncios"],["oferta","Oferta"],["redes","Redes"],["resenas","Reseñas"],["busqueda","Búsqueda"],["movimientos","Movimientos"],["fuentes","Fuentes"]];
+const SECCIONES = [["resumen","Resumen"],["cambios","Cambios"],["contra","Vos vs. ellos"],["plan","Plan"],["oportunidades","Oportunidades"],["competidores","Competidores"],["precios","Precios"],["anuncios","Anuncios"],["oferta","Oferta"],["redes","Redes"],["resenas","Reseñas"],["busqueda","Búsqueda"],["movimientos","Movimientos"],["fuentes","Fuentes"]];
 function render() {
   const main = document.getElementById("main"); CONT = 0;
-  main.innerHTML = [sResumen(), sCambios(), sPlan(), sOportunidades(), sCompetidores(), sPrecios(), sAnuncios(), sOferta(), sRedes(), sResenas(), sBusqueda(), sMovimientos(), sFinal()].join("");
+  main.innerHTML = [sResumen(), sCambios(), sTablero(), sPlan(), sOportunidades(), sCompetidores(), sPrecios(), sAnuncios(), sOferta(), sRedes(), sResenas(), sBusqueda(), sMovimientos(), sFinal()].join("");
   document.getElementById("indice").innerHTML = SECCIONES.filter(([id]) => document.getElementById(id)).map(([id, t]) => `<a href="#${id}">${t}</a>`).join("");
   filtros();
   animar();

@@ -1,10 +1,10 @@
 {
-  "resumen": "Tu competidor más peligroso hoy es Vereda Norte: creció 13,7% en seguidores en una semana, pasó de 4 a 7 anuncios y lanzó una oferta de alquiler sin garante. Faro Sur abre a seis cuadras de tu local el 1 de diciembre. Vos tenés la mejor nota de la zona (4,7) y una comisión de 3%, que desde esta semana también cobra Faro Sur, pero casi no aparecés en Google ni en Instagram.",
+  "resumen": "Tu competidor más peligroso hoy es Vereda Norte: creció 13,7% en seguidores en una semana, pasó de 4 a 7 anuncios y lanzó una oferta de alquiler sin garante. Faro Sur abre a seis cuadras de tu local el 1 de diciembre. Vos tenés la mejor nota de la zona (4,7) y la cartera que más rota, pero solo 14 avisos, poco video y ningún anuncio.",
   "conclusiones": [
     "Vereda Norte tiene 7 anuncios activos y vos ninguno: hoy le habla todos los días a tus inquilinos.",
     "Tu nota (4,7) es la más alta de Palermo, pero tenés 90 reseñas contra 326 de Vereda Norte: te falta volumen, no calidad.",
-    "Casa Chañar bajó el alquiler de 2 ambientes 12,5% y su nota cayó a 4,1 por no contestar los fines de semana.",
-    "Faro Sur bajó la comisión de 3,5% a 3% y abre sucursal en Palermo Soho el 1 de diciembre."
+    "Casa Chañar bajó su mediana a US$ 2.980 el m² (−2,3 %), pero 6 de sus 10 avisos tienen más de 90 días y su nota cayó a 4,1 por no contestar los fines de semana.",
+    "Faro Sur abre sucursal en Palermo Soho el 1 de diciembre, ya publica 63 avisos en Palermo (vos 14) y busca 12 asesores comerciales."
   ],
   "competidores": [
     {
@@ -19,7 +19,7 @@
       "debilidades": [
         "Tardan en devolver el depósito",
         "Mucha rotación de asesores",
-        "Cobra 4% de comisión de venta"
+        "Solo 14 de sus 48 avisos son de venta"
       ],
       "como_ganarle": "No le pelees el alquiler rápido: pelealé el trato. «Un solo asesor de principio a fin» contra su rotación."
     },
@@ -43,7 +43,7 @@
       "amenaza": 3,
       "posicionamiento": "El alquiler sin comisión para el inquilino",
       "fortalezas": [
-        "Precio más bajo de la zona",
+        "El US$/m² más bajo de la zona (2.980)",
         "Anuncios en Google"
       ],
       "debilidades": [
@@ -104,8 +104,8 @@
     },
     {
       "titulo": "Contrarrestar a Faro Sur antes del 1 de diciembre",
-      "evidencia": "Faro Sur abre en Palermo Soho el 1 de diciembre y ya bajó su comisión de 3,5% a 3% (igual a la tuya).",
-      "accion": "Lanzá una campaña local a 1 km de tu oficina con tu caso de venta más rápido y tu nota de 4,7, antes de que abran.",
+      "evidencia": "Faro Sur abre en Palermo Soho el 1 de diciembre, ya publica 63 avisos en Palermo (vos 14) y tiene 6 anuncios activos buscando propietarios.",
+      "accion": "Lanzá una campaña local a 1 km de tu oficina que busque propietarios, con tu caso de venta más rápido y tu nota de 4,7, antes de que abran.",
       "competidores": [
         "faro"
       ]
@@ -115,7 +115,7 @@
     {
       "titulo": "Recorrido en video con el precio en pantalla",
       "por_que": "El reel de Vereda Norte «3 departamentos por menos de $800.000» tiene 180 mil vistas y su anuncio de recorridos lleva más de dos meses prendido.",
-      "ejemplo": "Reel de 20 segundos: «2 ambientes en Palermo Soho por $790.000», con la llave y el balcón."
+      "ejemplo": "Reel de 20 segundos: «2 ambientes en Palermo Soho, a US$ 3.150 el m²», con la llave y el balcón."
     },
     {
       "titulo": "Casos reales con plazo y precio",
@@ -154,7 +154,7 @@
     },
     {
       "accion": "Preparate para el 1 de diciembre con una campaña local y una oferta de tasación",
-      "por_que": "Faro Sur abre a 6 cuadras con comisión de 3%",
+      "por_que": "Faro Sur abre a 6 cuadras y ya tiene 6 anuncios buscando propietarios",
       "impacto": "alto",
       "esfuerzo": "medio",
       "plazo": "este mes"
@@ -165,6 +165,65 @@
       "impacto": "medio",
       "esfuerzo": "bajo",
       "plazo": "esta semana"
+    }
+  ],
+  "tablero": [
+    {
+      "indicador": "Inventario publicado (Zonaprop, Argenprop y Mercado Libre)",
+      "vos": "14 avisos",
+      "competencia": "mediana 35 avisos (de 17 a 63)",
+      "lectura": "Tenés 2,5 veces menos avisos que la mediana. Faro Sur (63) y Vereda Norte (48) te sacan ventaja de volumen; Cuadra Doce (22) es el más parecido a vos.",
+      "fuentes": [
+        "https://www.zonaprop.example/inmobiliarias/propiedadesalero",
+        "https://www.zonaprop.example/inmobiliarias/veredanorte",
+        "https://www.zonaprop.example/inmobiliarias/cuadradoce",
+        "https://www.zonaprop.example/inmobiliarias/casachanar",
+        "https://www.zonaprop.example/inmobiliarias/farosur"
+      ]
+    },
+    {
+      "indicador": "Mediana de US$/m² de sus avisos de 2 ambientes en venta, Palermo",
+      "vos": "US$ 3.150/m²",
+      "competencia": "mediana US$ 3.415/m² (de 2.980 a 3.620)",
+      "lectura": "Estás 7,8 % por debajo de la mediana y 13 % por debajo de Cuadra Doce, la más alta. Solo Casa Chañar es más barata que vos. Antes de moverlo, revisá tus 6 avisos: puede ser el tipo de departamento y no el precio.",
+      "fuentes": [
+        "https://www.zonaprop.example/inmobiliarias/propiedadesalero?tipo=departamento&ambientes=2&operacion=venta",
+        "https://www.zonaprop.example/inmobiliarias/veredanorte?tipo=departamento&ambientes=2&operacion=venta",
+        "https://www.zonaprop.example/inmobiliarias/cuadradoce?tipo=departamento&ambientes=2&operacion=venta",
+        "https://www.zonaprop.example/inmobiliarias/casachanar?tipo=departamento&ambientes=2&operacion=venta",
+        "https://www.zonaprop.example/inmobiliarias/farosur?tipo=departamento&ambientes=2&operacion=venta"
+      ]
+    },
+    {
+      "indicador": "Calidad y antigüedad de 10 avisos por inmobiliaria",
+      "vos": "1 de 10 con más de 90 días",
+      "competencia": "mediana 3,5 de 10",
+      "lectura": "Tu cartera rota: es la que menos avisos viejos tiene. Pero usás video en 3 de 10 avisos y Vereda Norte en 8 (mediana de la competencia: 4,5). Casa Chañar tiene 6 de 10 avisos viejos.",
+      "fuentes": [
+        "https://www.argenprop.example/inmobiliaria/propiedadesalero/muestra-10-avisos",
+        "https://www.argenprop.example/inmobiliaria/veredanorte/muestra-10-avisos",
+        "https://www.argenprop.example/inmobiliaria/cuadradoce/muestra-10-avisos",
+        "https://www.argenprop.example/inmobiliaria/casachanar/muestra-10-avisos",
+        "https://www.argenprop.example/inmobiliaria/farosur/muestra-10-avisos"
+      ]
+    },
+    {
+      "indicador": "Captación de propietarios y reputación",
+      "vos": "0 anuncios · nota 4,7",
+      "competencia": "mediana 2,5 anuncios a propietarios (0 a 6) · nota 4,3",
+      "lectura": "Tenés la mejor nota, con 90 reseñas contra una mediana de 234, y ningún anuncio buscando propietarios: Faro Sur tiene 6 y Cuadra Doce 3.",
+      "fuentes": [
+        "https://facebook.example/ads/library/?active_status=active&country=AR&q=Propiedades%20Alero",
+        "https://facebook.example/ads/library/?active_status=active&country=AR&q=Vereda%20Norte",
+        "https://facebook.example/ads/library/?active_status=active&country=AR&q=Cuadra%20Doce",
+        "https://adstransparency.example/?region=AR&domain=casachanar.example",
+        "https://facebook.example/ads/library/?active_status=active&country=AR&q=Faro%20Sur",
+        "https://maps.example/propiedadesalero",
+        "https://maps.example/veredanorte",
+        "https://maps.example/cuadradoce",
+        "https://maps.example/casachanar",
+        "https://maps.example/farosur"
+      ]
     }
   ]
 }

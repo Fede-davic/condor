@@ -35,6 +35,10 @@ Reglas para todos los archivos:
     "precio_referencia": "Flat white $3.800",
     "moneda": "ARS",
     "redes": { "instagram": "https://www.instagram.com/cafebrote" },
+    "maps": "https://www.google.com/maps/place/...",
+    "linea_propia": [
+      { "indicador": "Precio de los productos ancla", "valor": "Flat white $3.800", "fecha": "2026-11-24", "fuente": "https://cafebrote.com/carta" }
+    ],
     "interes": ["precios", "anuncios", "contenido"]
   },
   "competidores": [
@@ -50,6 +54,11 @@ Reglas para todos los archivos:
   ]
 }
 ```
+
+`linea_propia` es **la medición del dueño** con los 4 indicadores de su rubro (`referencias/playbooks.md`), hecha con el mismo
+método que la competencia: es lo primero que se escribe. `precio_referencia` es opcional: solo se pide si el rubro compara
+precios y no está publicado. Lo mínimo para arrancar es `nombre`, un link propio (`web`, `redes` o `maps`), `rubro` y
+`ubicacion`.
 
 `tipo`: `directo`, `indirecto` o `referente`. `alcance`: `local`, `nacional` u `online`. El `id` va en minúsculas,
 sin espacios ni tildes.
@@ -100,6 +109,9 @@ El informe la rotula «referencia» y no la cuenta en el promedio ni en el KPI d
 competencia», que usa solo competidores reales, la misma `categoria` y mínimo 2 precios comparables (si no, dice
 «sin datos suficientes»).
 
+En inmobiliarias y servicios no se cargan comisiones ni honorarios como dato comparado (salvo que estén publicados en su web, y
+entonces se anota «publicada en su web»); lo que sí va es lo que mide el playbook, por ejemplo la mediana de US$/m² del mismo tipo.
+
 `categoria` es el nombre **normalizado** para comparar entre competidores ("Flat white", "Plan básico",
 "Consulta inicial"). Todos los productos comparables tienen que usar exactamente la misma `categoria`. Incluí una
 fila con `"competidor": "_vos"` si la persona te dio su precio.
@@ -111,7 +123,8 @@ fila con `"competidor": "_vos"` si la persona te dio su precio.
   "texto": "Primer texto del anuncio, recortado si es largo", "cta": "Enviar mensaje", "oferta": "2x1 los martes", "landing": "https://wa.me/...", "fuente": "https://www.facebook.com/ads/library/?id=..." }
 ```
 
-`plataforma`: `meta`, `google`, `tiktok`, `linkedin`, `youtube`, `otra`.
+`plataforma`: `meta`, `google`, `tiktok`, `linkedin`, `youtube`, `otra`. `publico` (opcional): a quién le habla el anuncio,
+`propietarios`, `compradores`, `inquilinos` u `otro` (en inmobiliarias sirve para contar la captación de propietarios).
 
 ```json
 "bibliotecas": [ { "competidor": "tostado", "plataforma": "meta", "activos": 6, "url": "https://www.facebook.com/ads/library/?...", "verificado": true } ]
@@ -179,12 +192,22 @@ ningún competidor (o `"_vos"` si es la persona).
     { "titulo": "El proceso como espectáculo", "por_que": "El reel del tostado de Tostado Café tiene 210 mil vistas; su anuncio de proceso lleva 114 días activo.",
       "ejemplo": "Reel: tu medialuna de masa madre de las 5 de la mañana al mostrador, en 15 segundos." }
   ],
+  "tablero": [
+    { "indicador": "Inventario publicado", "vos": "14 avisos", "competencia": "35 (17 a 63)",
+      "lectura": "Tenés 1 de cada 3 avisos que la mediana de la competencia: tu cartera es chica.",
+      "fuentes": ["https://zonaprop.example/inmobiliarias/tu-negocio", "https://zonaprop.example/inmobiliarias/tostado"] }
+  ],
   "plan": [
     { "accion": "Publicá tu precio en Google Maps y en las destacadas", "por_que": "2 de 4 competidores no lo muestran y los clientes lo piden en reseñas",
       "impacto": "alto", "esfuerzo": "bajo", "plazo": "esta semana" }
   ]
 }
 ```
+
+`tablero`: **entre 3 y 4 indicadores** del rubro (`referencias/playbooks.md`). Cada uno: `indicador`, `vos` (tu valor; si no se
+publica, «no publicado»), `competencia` (mediana o rango, nunca un promedio de cosas distintas), `lectura` (una frase) y
+`fuentes` (lista de links; también vale `fuente` con un solo link). La portada y la sección «Vos contra ellos» salen de acá.
+Los valores son texto corto (`"14 avisos"`, `"US$ 3.150/m²"`) porque se muestran grandes.
 
 `amenaza`: 1 (casi no compite) a 5 (te está sacando clientes ahora). `impacto` y `esfuerzo`: `alto`, `medio`, `bajo`.
 `plazo`: `esta semana`, `este mes`, `trimestre`.

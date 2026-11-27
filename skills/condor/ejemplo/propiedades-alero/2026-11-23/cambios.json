@@ -3,24 +3,6 @@
   "hasta": "2026-11-23",
   "items": [
     {
-      "tipo": "precio",
-      "competidor": "faro",
-      "texto": "Faro Sur Propiedades bajó Comisión de venta un 14,3%",
-      "antes": 3.5,
-      "despues": 3,
-      "importancia": "alta",
-      "fuente": "https://farosur.example/vender"
-    },
-    {
-      "tipo": "precio",
-      "competidor": "chanar",
-      "texto": "Casa Chañar Inmuebles bajó Alquiler de 2 ambientes en Palermo un 12,5%",
-      "antes": 760000,
-      "despues": 665000,
-      "importancia": "alta",
-      "fuente": "https://casachanar.example/alquiler"
-    },
-    {
       "tipo": "anuncio_nuevo",
       "competidor": "vereda",
       "texto": "Vereda Norte Inmobiliaria prendió un anuncio nuevo en Meta: “Alquilá sin garantía propietaria”",
@@ -77,11 +59,29 @@
     {
       "tipo": "precio",
       "competidor": "vereda",
-      "texto": "Vereda Norte Inmobiliaria subió Alquiler de 2 ambientes en Palermo un 5,1%",
-      "antes": 780000,
-      "despues": 820000,
+      "texto": "Vereda Norte Inmobiliaria bajó Mediana US$/m² (2 amb. venta) un 0,6%",
+      "antes": 3400,
+      "despues": 3380,
       "importancia": "media",
-      "fuente": "https://veredanorte.example/alquiler"
+      "fuente": "https://www.zonaprop.example/inmobiliarias/veredanorte?tipo=departamento&ambientes=2&operacion=venta"
+    },
+    {
+      "tipo": "precio",
+      "competidor": "cuadra",
+      "texto": "Cuadra Doce Propiedades subió Mediana US$/m² (2 amb. venta) un 0,6%",
+      "antes": 3600,
+      "despues": 3620,
+      "importancia": "media",
+      "fuente": "https://www.zonaprop.example/inmobiliarias/cuadradoce?tipo=departamento&ambientes=2&operacion=venta"
+    },
+    {
+      "tipo": "precio",
+      "competidor": "chanar",
+      "texto": "Casa Chañar Inmuebles bajó Mediana US$/m² (2 amb. venta) un 2,3%",
+      "antes": 3050,
+      "despues": 2980,
+      "importancia": "media",
+      "fuente": "https://www.zonaprop.example/inmobiliarias/casachanar?tipo=departamento&ambientes=2&operacion=venta"
     },
     {
       "tipo": "anuncio_pausado",

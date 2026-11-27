@@ -14,6 +14,9 @@ Funciona para cualquier rubro. Si el de la persona no está en la tabla, usá el
 
 ## Por rubro
 
+> **La columna «Qué comparar sí o sí» es una pista de dónde buscar.** Lo que se compara de verdad, y cómo, lo manda
+> `playbooks.md`: en inmobiliarias y servicios no se comparan precios producto por producto ni comisiones.
+
 | Rubro | Dónde está la competencia | Qué comparar sí o sí | Reseñas en | Señal clave |
 | --- | --- | --- | --- | --- |
 | Gastronomía (restaurante, café, bar, delivery) | Google Maps, PedidosYa, Rappi, Uber Eats, Instagram | Precio de 3 platos o bebidas estrella, combos, precio en app vs local, horario | Google Maps, TripAdvisor | Fotos del menú, promos de días flojos, tiempo de entrega |

@@ -1,0 +1,67 @@
+{
+  "resumen": "Primera corrida de Propiedades Alero: tenés la mejor nota de la zona (4,7) y la cartera que más rota, pero 13 avisos, poco video y ningún anuncio. Faro Sur domina el volumen y los anuncios.",
+  "conclusiones": [
+    "Faro Sur publica 60 avisos en Palermo y tiene 11 anuncios activos; vos tenés 13 avisos y ninguno.",
+    "Tu nota (4,7) es la más alta de la zona, con 88 reseñas contra 310 de Vereda Norte: te falta volumen, no calidad.",
+    "Casa Chañar tiene 5 de 10 avisos con más de 90 días: su cartera no rota."
+  ],
+  "tablero": [
+    {
+      "indicador": "Inventario publicado (Zonaprop, Argenprop y Mercado Libre)",
+      "vos": "13 avisos",
+      "competencia": "mediana 33 avisos (de 18 a 60)",
+      "lectura": "Tenés 2,5 veces menos avisos que la mediana. Faro Sur (60) y Vereda Norte (45) te sacan ventaja de volumen; Cuadra Doce (21) es el más parecido a vos.",
+      "fuentes": [
+        "https://www.zonaprop.example/inmobiliarias/propiedadesalero",
+        "https://www.zonaprop.example/inmobiliarias/veredanorte",
+        "https://www.zonaprop.example/inmobiliarias/cuadradoce",
+        "https://www.zonaprop.example/inmobiliarias/casachanar",
+        "https://www.zonaprop.example/inmobiliarias/farosur"
+      ]
+    },
+    {
+      "indicador": "Mediana de US$/m² de sus avisos de 2 ambientes en venta, Palermo",
+      "vos": "US$ 3.150/m²",
+      "competencia": "mediana US$ 3.425/m² (de 3.050 a 3.600)",
+      "lectura": "Estás 8,0 % por debajo de la mediana y 12 % por debajo de Cuadra Doce, la más alta. Solo Casa Chañar es más barata que vos. Antes de moverlo, revisá tus 6 avisos: puede ser el tipo de departamento y no el precio.",
+      "fuentes": [
+        "https://www.zonaprop.example/inmobiliarias/propiedadesalero?tipo=departamento&ambientes=2&operacion=venta",
+        "https://www.zonaprop.example/inmobiliarias/veredanorte?tipo=departamento&ambientes=2&operacion=venta",
+        "https://www.zonaprop.example/inmobiliarias/cuadradoce?tipo=departamento&ambientes=2&operacion=venta",
+        "https://www.zonaprop.example/inmobiliarias/casachanar?tipo=departamento&ambientes=2&operacion=venta",
+        "https://www.zonaprop.example/inmobiliarias/farosur?tipo=departamento&ambientes=2&operacion=venta"
+      ]
+    },
+    {
+      "indicador": "Calidad y antigüedad de 10 avisos por inmobiliaria",
+      "vos": "1 de 10 con más de 90 días",
+      "competencia": "mediana 3,5 de 10",
+      "lectura": "Tu cartera rota: es la que menos avisos viejos tiene. Pero usás video en 3 de 10 avisos y Vereda Norte en 7 (mediana de la competencia: 4,5). Casa Chañar tiene 5 de 10 avisos viejos.",
+      "fuentes": [
+        "https://www.argenprop.example/inmobiliaria/propiedadesalero/muestra-10-avisos",
+        "https://www.argenprop.example/inmobiliaria/veredanorte/muestra-10-avisos",
+        "https://www.argenprop.example/inmobiliaria/cuadradoce/muestra-10-avisos",
+        "https://www.argenprop.example/inmobiliaria/casachanar/muestra-10-avisos",
+        "https://www.argenprop.example/inmobiliaria/farosur/muestra-10-avisos"
+      ]
+    },
+    {
+      "indicador": "Captación de propietarios y reputación",
+      "vos": "0 anuncios · nota 4,7",
+      "competencia": "mediana 2 anuncios a propietarios (0 a 6) · nota 4,4",
+      "lectura": "Tenés la mejor nota, con 88 reseñas contra una mediana de 226, y ningún anuncio buscando propietarios: Faro Sur tiene 6 y Cuadra Doce 3.",
+      "fuentes": [
+        "https://facebook.example/ads/library/?active_status=active&country=AR&q=Propiedades%20Alero",
+        "https://facebook.example/ads/library/?active_status=active&country=AR&q=Vereda%20Norte",
+        "https://facebook.example/ads/library/?active_status=active&country=AR&q=Cuadra%20Doce",
+        "https://adstransparency.example/?region=AR&domain=casachanar.example",
+        "https://facebook.example/ads/library/?active_status=active&country=AR&q=Faro%20Sur",
+        "https://maps.example/propiedadesalero",
+        "https://maps.example/veredanorte",
+        "https://maps.example/cuadradoce",
+        "https://maps.example/casachanar",
+        "https://maps.example/farosur"
+      ]
+    }
+  ]
+}

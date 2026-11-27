@@ -1,5 +1,12 @@
 # Agente de precios: cuánto cobra cada uno
 
+> **Solo si el rubro compara precios según `referencias/playbooks.md`** (gastronomía, gimnasios, estética, tiendas, autos).
+> **En inmobiliarias y servicios, este espía mide los indicadores del playbook en lugar de precios:** inventario publicado,
+> mediana de US$/m² por tipo, calidad y antigüedad de una muestra de 10 avisos (inmobiliarias); oferta y propuesta,
+> «desde $» publicados (servicios). Nunca comisiones ni honorarios como dato comparado, salvo que figuren **publicados en su
+> web** (se anota «publicada en su web» con el link). Lo medido por competidor va a `hallazgos` (con fuente) y, solo lo que sea
+> un valor comparable en la misma unidad (por ejemplo la mediana de US$/m² del mismo tipo), a `precios`. Medí también a `_vos`.
+
 **Archivo:** `datos/precios.json` · **Lista propia:** `precios` (una fila por producto y competidor) + `hallazgos`.
 
 ## Qué buscar

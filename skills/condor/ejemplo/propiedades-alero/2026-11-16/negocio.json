@@ -10,15 +10,41 @@
     "alcance": "local",
     "publico": "Propietarios que quieren vender o alquilar, e inquilinos jóvenes de 25 a 40 años",
     "oferta_principal": "Venta y alquiler de 2 ambientes en Palermo con administración",
-    "precio_referencia": "Comisión de venta 3% + IVA",
     "moneda": "ARS",
     "redes": {
       "instagram": "https://instagram.example/propiedadesalero"
     },
     "interes": [
-      "precios",
+      "inventario",
       "anuncios",
       "reseñas"
+    ],
+    "maps": "https://maps.example/propiedadesalero",
+    "linea_propia": [
+      {
+        "indicador": "Inventario publicado",
+        "valor": "13 avisos activos (8 en venta, 5 en alquiler)",
+        "fecha": "2026-11-16",
+        "fuente": "https://www.zonaprop.example/inmobiliarias/propiedadesalero"
+      },
+      {
+        "indicador": "Mediana US$/m² de sus avisos de 2 ambientes en venta (Palermo)",
+        "valor": "US$ 3.150/m² (mediana de 6 avisos)",
+        "fecha": "2026-11-16",
+        "fuente": "https://www.zonaprop.example/inmobiliarias/propiedadesalero?tipo=departamento&ambientes=2&operacion=venta"
+      },
+      {
+        "indicador": "Calidad y antigüedad de 10 avisos",
+        "valor": "3 con video o recorrido 360, mediana de 14 fotos, 1 con más de 90 días",
+        "fecha": "2026-11-16",
+        "fuente": "https://www.argenprop.example/inmobiliaria/propiedadesalero/muestra-10-avisos"
+      },
+      {
+        "indicador": "Captación y reputación",
+        "valor": "0 anuncios activos en Meta; nota 4,7 con 88 reseñas en Google Maps",
+        "fecha": "2026-11-16",
+        "fuente": "https://facebook.example/ads/library/?active_status=active&country=AR&q=Propiedades%20Alero"
+      }
     ]
   },
   "competidores": [
@@ -72,7 +98,7 @@
       "id": "faro",
       "nombre": "Faro Sur Propiedades",
       "tipo": "referente",
-      "por_que": "La red más grande (42 sucursales): marca la comisión y el estilo del rubro",
+      "por_que": "La red más grande (42 sucursales): marca el volumen y el estilo del rubro",
       "web": "https://farosur.example",
       "ubicacion": "Nacional",
       "redes": {

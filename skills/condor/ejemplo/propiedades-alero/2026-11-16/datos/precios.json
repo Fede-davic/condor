@@ -1,230 +1,155 @@
 {
   "area": "precios",
   "fecha": "2026-11-16",
-  "resumen": "Alero cobra la comisión más baja junto con Cuadra Doce y Casa Chañar (3%). Faro Sur cobra 3,5% y Vereda Norte 4%. El alquiler de 2 ambientes va de $760.000 a $850.000.",
+  "resumen": "Se compara lo que es comparable: mediana de US$/m² del mismo tipo (2 ambientes en venta, Palermo), no precio por propiedad ni comisiones. Alero queda en US$ 3.150/m², por debajo de la mediana de la competencia (US$ 3.425). Faro Sur tiene 60 avisos en Palermo, Vereda Norte 45 y Alero 13. Casa Chañar tiene 5 de 10 avisos con más de 90 días.",
   "precios": [
     {
       "competidor": "_vos",
-      "producto": "Comisión por venta",
-      "categoria": "Comisión de venta",
-      "precio": 3,
-      "precio_texto": "3% + IVA",
-      "moneda": "%",
-      "unidad": "de la venta",
-      "condiciones": "",
+      "producto": "Mediana US$/m² de sus avisos de 2 ambientes en venta (Palermo)",
+      "categoria": "Mediana US$/m² (2 amb. venta)",
+      "precio": 3150,
+      "precio_texto": "US$ 3.150/m²",
+      "moneda": "USD",
+      "unidad": "m²",
+      "condiciones": "Mediana de 6 avisos activos del mismo tipo y barrio",
       "fecha": "2026-11-16",
-      "fuente": "https://propiedadesalero.example/honorarios"
+      "fuente": "https://www.zonaprop.example/inmobiliarias/propiedadesalero?tipo=departamento&ambientes=2&operacion=venta"
     },
     {
       "competidor": "vereda",
-      "producto": "Comisión por venta",
-      "categoria": "Comisión de venta",
-      "precio": 4,
-      "precio_texto": "4% + IVA",
-      "moneda": "%",
-      "unidad": "de la venta",
-      "condiciones": "Incluye fotos profesionales y video",
+      "producto": "Mediana US$/m² de sus avisos de 2 ambientes en venta (Palermo)",
+      "categoria": "Mediana US$/m² (2 amb. venta)",
+      "precio": 3400,
+      "precio_texto": "US$ 3.400/m²",
+      "moneda": "USD",
+      "unidad": "m²",
+      "condiciones": "Mediana de 9 avisos activos del mismo tipo y barrio",
       "fecha": "2026-11-16",
-      "fuente": "https://veredanorte.example/vender"
+      "fuente": "https://www.zonaprop.example/inmobiliarias/veredanorte?tipo=departamento&ambientes=2&operacion=venta"
     },
     {
       "competidor": "cuadra",
-      "producto": "Comisión por venta",
-      "categoria": "Comisión de venta",
-      "precio": 3,
-      "precio_texto": "3% + IVA",
-      "moneda": "%",
-      "unidad": "de la venta",
-      "condiciones": "Promesa: 60 días o no cobran honorarios",
+      "producto": "Mediana US$/m² de sus avisos de 2 ambientes en venta (Palermo)",
+      "categoria": "Mediana US$/m² (2 amb. venta)",
+      "precio": 3600,
+      "precio_texto": "US$ 3.600/m²",
+      "moneda": "USD",
+      "unidad": "m²",
+      "condiciones": "Mediana de 13 avisos activos del mismo tipo y barrio",
       "fecha": "2026-11-16",
-      "fuente": "https://cuadradoce.example/vender"
+      "fuente": "https://www.zonaprop.example/inmobiliarias/cuadradoce?tipo=departamento&ambientes=2&operacion=venta"
     },
     {
       "competidor": "chanar",
-      "producto": "Comisión por venta",
-      "categoria": "Comisión de venta",
-      "precio": 3,
-      "precio_texto": "3% + IVA",
-      "moneda": "%",
-      "unidad": "de la venta",
-      "condiciones": "",
+      "producto": "Mediana US$/m² de sus avisos de 2 ambientes en venta (Palermo)",
+      "categoria": "Mediana US$/m² (2 amb. venta)",
+      "precio": 3050,
+      "precio_texto": "US$ 3.050/m²",
+      "moneda": "USD",
+      "unidad": "m²",
+      "condiciones": "Mediana de 4 avisos activos del mismo tipo y barrio; muestra chica",
       "fecha": "2026-11-16",
-      "fuente": "https://casachanar.example/honorarios"
+      "fuente": "https://www.zonaprop.example/inmobiliarias/casachanar?tipo=departamento&ambientes=2&operacion=venta"
     },
     {
       "competidor": "faro",
-      "producto": "Comisión por venta",
-      "categoria": "Comisión de venta",
-      "precio": 3.5,
-      "precio_texto": "3,5% + IVA",
-      "moneda": "%",
-      "unidad": "de la venta",
-      "condiciones": "Valor de la web nacional; en sucursales puede variar",
+      "producto": "Mediana US$/m² de sus avisos de 2 ambientes en venta (Palermo)",
+      "categoria": "Mediana US$/m² (2 amb. venta)",
+      "precio": 3450,
+      "precio_texto": "US$ 3.450/m²",
+      "moneda": "USD",
+      "unidad": "m²",
+      "condiciones": "Mediana de 21 avisos activos del mismo tipo y barrio",
       "fecha": "2026-11-16",
-      "fuente": "https://farosur.example/vender"
-    },
-    {
-      "competidor": "_vos",
-      "producto": "Alquiler 2 amb. 45 m² Palermo Soho",
-      "categoria": "Alquiler de 2 ambientes en Palermo",
-      "precio": 790000,
-      "precio_texto": "$790.000",
-      "moneda": "ARS",
-      "unidad": "mes",
-      "condiciones": "Contrato a 3 años",
-      "fecha": "2026-11-16",
-      "fuente": "https://propiedadesalero.example/alquiler"
-    },
-    {
-      "competidor": "vereda",
-      "producto": "Alquiler 2 amb. 48 m² Palermo Hollywood",
-      "categoria": "Alquiler de 2 ambientes en Palermo",
-      "precio": 780000,
-      "precio_texto": "$780.000",
-      "moneda": "ARS",
-      "unidad": "mes",
-      "condiciones": "Aceptan seguro de caución",
-      "fecha": "2026-11-16",
-      "fuente": "https://veredanorte.example/alquiler"
-    },
-    {
-      "competidor": "cuadra",
-      "producto": "Alquiler 2 amb. 44 m² Palermo Soho",
-      "categoria": "Alquiler de 2 ambientes en Palermo",
-      "precio": 760000,
-      "precio_texto": "$760.000",
-      "moneda": "ARS",
-      "unidad": "mes",
-      "condiciones": "",
-      "fecha": "2026-11-16",
-      "fuente": "https://cuadradoce.example/alquiler"
-    },
-    {
-      "competidor": "chanar",
-      "producto": "Alquiler 2 amb. 42 m² Palermo Viejo",
-      "categoria": "Alquiler de 2 ambientes en Palermo",
-      "precio": 760000,
-      "precio_texto": "$760.000",
-      "moneda": "ARS",
-      "unidad": "mes",
-      "condiciones": "",
-      "fecha": "2026-11-16",
-      "fuente": "https://casachanar.example/alquiler"
-    },
-    {
-      "competidor": "faro",
-      "producto": "Alquiler 2 amb. 50 m² Palermo",
-      "categoria": "Alquiler de 2 ambientes en Palermo",
-      "precio": 850000,
-      "precio_texto": "$850.000",
-      "moneda": "ARS",
-      "unidad": "mes",
-      "condiciones": "",
-      "fecha": "2026-11-16",
-      "fuente": "https://farosur.example/alquiler"
-    },
-    {
-      "competidor": "_vos",
-      "producto": "Administración mensual",
-      "categoria": "Administración de alquileres",
-      "precio": 5,
-      "precio_texto": "5% del alquiler",
-      "moneda": "%",
-      "unidad": "mes",
-      "condiciones": "Incluye cobro y liquidación al propietario",
-      "fecha": "2026-11-16",
-      "fuente": "https://propiedadesalero.example/administracion"
-    },
-    {
-      "competidor": "vereda",
-      "producto": "Administración mensual",
-      "categoria": "Administración de alquileres",
-      "precio": 6,
-      "precio_texto": "6% del alquiler",
-      "moneda": "%",
-      "unidad": "mes",
-      "condiciones": "",
-      "fecha": "2026-11-16",
-      "fuente": "https://veredanorte.example/administracion"
-    },
-    {
-      "competidor": "cuadra",
-      "producto": "Administración mensual",
-      "categoria": "Administración de alquileres",
-      "precio": 5,
-      "precio_texto": "5% del alquiler",
-      "moneda": "%",
-      "unidad": "mes",
-      "condiciones": "",
-      "fecha": "2026-11-16",
-      "fuente": "https://cuadradoce.example/administracion"
-    },
-    {
-      "competidor": "cerro",
-      "producto": "Administración de temporarios",
-      "categoria": "Administración de temporarios",
-      "precio": 18,
-      "precio_texto": "18% de lo cobrado",
-      "moneda": "%",
-      "unidad": "mes",
-      "condiciones": "Alquiler temporario; no es contrato tradicional",
-      "fecha": "2026-11-16",
-      "fuente": "https://cerrochico.example/propietarios"
-    },
-    {
-      "competidor": "faro",
-      "producto": "Administración mensual",
-      "categoria": "Administración de alquileres",
-      "precio": 5,
-      "precio_texto": "5% del alquiler",
-      "moneda": "%",
-      "unidad": "mes",
-      "condiciones": "",
-      "fecha": "2026-11-16",
-      "fuente": "https://farosur.example/administracion"
-    },
-    {
-      "competidor": "vereda",
-      "producto": "Tasación",
-      "categoria": "Tasación",
-      "precio": 0,
-      "precio_texto": "Gratis",
-      "moneda": "ARS",
-      "unidad": "tasación",
-      "condiciones": "En 24 horas",
-      "fecha": "2026-11-16",
-      "fuente": "https://veredanorte.example/tasacion"
-    },
-    {
-      "competidor": "cuadra",
-      "producto": "Tasación",
-      "categoria": "Tasación",
-      "precio": 0,
-      "precio_texto": "Gratis",
-      "moneda": "ARS",
-      "unidad": "tasación",
-      "condiciones": "Solo si publicás con ellos",
-      "fecha": "2026-11-16",
-      "fuente": "https://cuadradoce.example/tasacion"
-    },
-    {
-      "competidor": "faro",
-      "producto": "Tasación",
-      "categoria": "Tasación",
-      "precio": 0,
-      "precio_texto": "Gratis",
-      "moneda": "ARS",
-      "unidad": "tasación",
-      "condiciones": "",
-      "fecha": "2026-11-16",
-      "fuente": "https://farosur.example/tasacion"
+      "fuente": "https://www.zonaprop.example/inmobiliarias/farosur?tipo=departamento&ambientes=2&operacion=venta"
     }
   ],
   "hallazgos": [
     {
+      "competidor": "_vos",
+      "titulo": "Inventario: 13 avisos activos (8 en venta, 5 en alquiler)",
+      "detalle": "Cuenta de su página de inmobiliaria en Zonaprop, Argenprop y Mercado Libre Inmuebles, sin duplicados.",
+      "fecha": "2026-11-16",
+      "fuente": "https://www.zonaprop.example/inmobiliarias/propiedadesalero",
+      "confianza": "alta"
+    },
+    {
+      "competidor": "_vos",
+      "titulo": "Muestra de 10 avisos: 3 con video o recorrido 360, 1 con más de 90 días",
+      "detalle": "Mediana de 14 fotos por aviso, 10 de 10 muestran el precio y la mediana de días publicados es 40.",
+      "fecha": "2026-11-16",
+      "fuente": "https://www.argenprop.example/inmobiliaria/propiedadesalero/muestra-10-avisos",
+      "confianza": "alta"
+    },
+    {
+      "competidor": "vereda",
+      "titulo": "Inventario: 45 avisos activos (13 en venta, 32 en alquiler)",
+      "detalle": "Cuenta de su página de inmobiliaria en Zonaprop, Argenprop y Mercado Libre Inmuebles, sin duplicados.",
+      "fecha": "2026-11-16",
+      "fuente": "https://www.zonaprop.example/inmobiliarias/veredanorte",
+      "confianza": "alta"
+    },
+    {
+      "competidor": "vereda",
+      "titulo": "Muestra de 10 avisos: 7 con video o recorrido 360, 2 con más de 90 días",
+      "detalle": "Mediana de 21 fotos por aviso, 10 de 10 muestran el precio y la mediana de días publicados es 30.",
+      "fecha": "2026-11-16",
+      "fuente": "https://www.argenprop.example/inmobiliaria/veredanorte/muestra-10-avisos",
+      "confianza": "alta"
+    },
+    {
+      "competidor": "cuadra",
+      "titulo": "Inventario: 21 avisos activos (18 en venta, 3 en alquiler)",
+      "detalle": "Cuenta de su página de inmobiliaria en Zonaprop, Argenprop y Mercado Libre Inmuebles, sin duplicados.",
+      "fecha": "2026-11-16",
+      "fuente": "https://www.zonaprop.example/inmobiliarias/cuadradoce",
+      "confianza": "alta"
+    },
+    {
+      "competidor": "cuadra",
+      "titulo": "Muestra de 10 avisos: 5 con video o recorrido 360, 3 con más de 90 días",
+      "detalle": "Mediana de 25 fotos por aviso, 9 de 10 muestran el precio y la mediana de días publicados es 50.",
+      "fecha": "2026-11-16",
+      "fuente": "https://www.argenprop.example/inmobiliaria/cuadradoce/muestra-10-avisos",
+      "confianza": "alta"
+    },
+    {
+      "competidor": "chanar",
+      "titulo": "Inventario: 18 avisos activos (5 en venta, 13 en alquiler)",
+      "detalle": "Cuenta de su página de inmobiliaria en Zonaprop, Argenprop y Mercado Libre Inmuebles, sin duplicados.",
+      "fecha": "2026-11-16",
+      "fuente": "https://www.zonaprop.example/inmobiliarias/casachanar",
+      "confianza": "alta"
+    },
+    {
+      "competidor": "chanar",
+      "titulo": "Muestra de 10 avisos: 1 con video o recorrido 360, 5 con más de 90 días",
+      "detalle": "Mediana de 9 fotos por aviso, 10 de 10 muestran el precio y la mediana de días publicados es 112. Más de la mitad no rota.",
+      "fecha": "2026-11-16",
+      "fuente": "https://www.argenprop.example/inmobiliaria/casachanar/muestra-10-avisos",
+      "confianza": "alta"
+    },
+    {
       "competidor": "faro",
-      "titulo": "Cobra 3,5% + IVA en su web nacional",
-      "detalle": "Es la comisión más alta de la zona junto con Vereda Norte (4%).",
+      "titulo": "Inventario: 60 avisos activos (39 en venta, 21 en alquiler)",
+      "detalle": "Cuenta de su página de inmobiliaria en Zonaprop, Argenprop y Mercado Libre Inmuebles, sin duplicados.",
+      "fecha": "2026-11-16",
+      "fuente": "https://www.zonaprop.example/inmobiliarias/farosur",
+      "confianza": "alta"
+    },
+    {
+      "competidor": "faro",
+      "titulo": "Muestra de 10 avisos: 4 con video o recorrido 360, 4 con más de 90 días",
+      "detalle": "Mediana de 17 fotos por aviso, 7 de 10 muestran el precio y la mediana de días publicados es 72.",
+      "fecha": "2026-11-16",
+      "fuente": "https://www.argenprop.example/inmobiliaria/farosur/muestra-10-avisos",
+      "confianza": "alta"
+    },
+    {
+      "competidor": "faro",
+      "titulo": "Comisión de venta publicada en su web nacional: 3,5% + IVA",
+      "detalle": "Es la única de las cinco que la publica en su web; por eso no se compara con el resto. Dato informativo.",
+      "fecha": "2026-11-16",
       "fuente": "https://farosur.example/vender",
       "confianza": "alta"
     }
@@ -232,8 +157,8 @@
   "no_encontrado": [
     {
       "competidor": "cerro",
-      "que": "Alquiler de 2 ambientes tradicional",
-      "donde": "Su web solo publica temporarios"
+      "que": "Avisos en portales (inventario, US$/m² y calidad)",
+      "donde": "Zonaprop, Argenprop y Mercado Libre Inmuebles: solo publica temporarios en su web y en plataformas de alquiler temporario"
     }
   ]
 }

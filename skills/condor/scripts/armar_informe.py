@@ -192,6 +192,8 @@ def validar(corrida):
                     errores.append(f"{donde}: 'escala' tiene que ser mayor que 0")
                 if lista == "anuncios" and not f.get("activo_desde"):
                     avisos.append(f"{donde}: sin activo_desde (es lo que dice si el anuncio funciona)")
+                if lista == "anuncios" and f.get("publico") not in (None, "propietarios", "compradores", "inquilinos", "otro"):
+                    avisos.append(f"{donde}: publico '{f.get('publico')}' no existe (propietarios, compradores, inquilinos u otro)")
 
     s = corrida["sintesis"]
     if s is None:
@@ -208,7 +210,35 @@ def validar(corrida):
                 errores.append(f"sintesis.json oportunidades[{i}]: sin evidencia no es oportunidad")
         if not s.get("plan"):
             avisos.append("sintesis.json: falta plan de acción")
+        validar_tablero(s.get("tablero"), errores)
+    if not (neg.get("negocio", {}).get("linea_propia") or []):
+        avisos.append("negocio.json: falta negocio.linea_propia (la medición del dueño con los indicadores de su rubro; sin ella no hay comparación)")
     return errores, avisos
+
+
+def validar_tablero(tablero, errores):
+    """El tablero son los 4 indicadores del rubro (referencias/playbooks.md): entre 3 y 4, cada uno con tu valor y fuente."""
+    if not isinstance(tablero, list) or not (3 <= len(tablero) <= 4):
+        n = len(tablero) if isinstance(tablero, list) else 0
+        errores.append(f"sintesis.json: 'tablero' tiene que tener entre 3 y 4 indicadores del rubro (tiene {n}); ver referencias/playbooks.md")
+        return
+    for i, t in enumerate(tablero):
+        donde = f"sintesis.json tablero[{i}]"
+        if not isinstance(t, dict):
+            errores.append(f"{donde}: tiene que ser un objeto con indicador, vos, competencia, lectura y fuentes")
+            continue
+        for campo in ("indicador", "vos", "competencia", "lectura"):
+            v = t.get(campo)
+            if not isinstance(v, str) or not v.strip():
+                errores.append(f"{donde}: falta '{campo}'" + (" (si no se publica, poné «no publicado»)" if campo == "vos" else ""))
+        fuentes = t.get("fuentes") if t.get("fuentes") is not None else t.get("fuente")
+        fuentes = [fuentes] if isinstance(fuentes, str) else fuentes
+        if not isinstance(fuentes, list) or not fuentes:
+            errores.append(f"{donde}: falta la fuente ('fuentes': lista de links o 'fuente': un link) de “{str(t.get('indicador'))[:50]}”")
+        else:
+            for u in fuentes:
+                if not es_url(u):
+                    errores.append(f"{donde}: fuente inválida {u!r} (link http(s) con dominio real)")
 
 
 def contar(corrida):

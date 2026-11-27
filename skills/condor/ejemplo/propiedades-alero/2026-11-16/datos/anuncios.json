@@ -13,7 +13,8 @@
       "cta": "Enviar mensaje",
       "oferta": "",
       "landing": "https://wa.example/vereda",
-      "fuente": "https://facebook.example/ads/library/?id=1001"
+      "fuente": "https://facebook.example/ads/library/?id=1001",
+      "publico": "inquilinos"
     },
     {
       "competidor": "vereda",
@@ -25,7 +26,8 @@
       "cta": "Enviar mensaje",
       "oferta": "Tasación gratis",
       "landing": "https://wa.example/vereda",
-      "fuente": "https://facebook.example/ads/library/?id=1002"
+      "fuente": "https://facebook.example/ads/library/?id=1002",
+      "publico": "propietarios"
     },
     {
       "competidor": "cuadra",
@@ -37,7 +39,8 @@
       "cta": "Más información",
       "oferta": "Garantía de 60 días",
       "landing": "https://cuadradoce.example/vender",
-      "fuente": "https://facebook.example/ads/library/?id=1003"
+      "fuente": "https://facebook.example/ads/library/?id=1003",
+      "publico": "propietarios"
     },
     {
       "competidor": "chanar",
@@ -49,7 +52,8 @@
       "cta": "Ver propiedades",
       "oferta": "Sin comisión para el inquilino",
       "landing": "https://casachanar.example/alquiler",
-      "fuente": "https://adstransparency.example/?domain=chanar&id=2001"
+      "fuente": "https://adstransparency.example/?domain=chanar&id=2001",
+      "publico": "inquilinos"
     },
     {
       "competidor": "faro",
@@ -61,7 +65,8 @@
       "cta": "Pedir tasación",
       "oferta": "",
       "landing": "https://farosur.example/tasacion",
-      "fuente": "https://facebook.example/ads/library/?id=1004"
+      "fuente": "https://facebook.example/ads/library/?id=1004",
+      "publico": "propietarios"
     },
     {
       "competidor": "cerro",
@@ -73,7 +78,8 @@
       "cta": "Enviar mensaje",
       "oferta": "Cálculo de rendimiento gratis",
       "landing": "https://wa.example/cerro",
-      "fuente": "https://facebook.example/ads/library/?id=1005"
+      "fuente": "https://facebook.example/ads/library/?id=1005",
+      "publico": "propietarios"
     },
     {
       "competidor": "cuadra",
@@ -85,7 +91,8 @@
       "cta": "Más información",
       "oferta": "",
       "landing": "https://cuadradoce.example/visitas",
-      "fuente": "https://facebook.example/ads/library/?id=1007"
+      "fuente": "https://facebook.example/ads/library/?id=1007",
+      "publico": "compradores"
     }
   ],
   "bibliotecas": [
@@ -123,6 +130,13 @@
       "activos": 11,
       "verificado": true,
       "url": "https://facebook.example/ads/library/?active_status=active&country=AR&q=Faro%20Sur"
+    },
+    {
+      "competidor": "_vos",
+      "plataforma": "meta",
+      "activos": 0,
+      "verificado": true,
+      "url": "https://facebook.example/ads/library/?active_status=active&country=AR&q=Propiedades%20Alero"
     }
   ],
   "hallazgos": [
@@ -137,6 +151,41 @@
       "competidor": "faro",
       "titulo": "Tiene 11 anuncios activos contra 1 a 7 del resto",
       "detalle": "Es la única red que invierte fuerte todos los días.",
+      "fuente": "https://facebook.example/ads/library/?active_status=active&country=AR&q=Faro%20Sur",
+      "confianza": "alta"
+    },
+    {
+      "competidor": "_vos",
+      "titulo": "No tiene anuncios activos: ninguno busca propietarios ni compradores",
+      "fecha": "2026-11-16",
+      "fuente": "https://facebook.example/ads/library/?active_status=active&country=AR&q=Propiedades%20Alero",
+      "confianza": "alta"
+    },
+    {
+      "competidor": "vereda",
+      "titulo": "Captación: de sus 4 anuncios activos en Meta, 1 buscan propietarios y 3 buscan compradores o inquilinos",
+      "fecha": "2026-11-16",
+      "fuente": "https://facebook.example/ads/library/?active_status=active&country=AR&q=Vereda%20Norte",
+      "confianza": "alta"
+    },
+    {
+      "competidor": "cuadra",
+      "titulo": "Captación: de sus 5 anuncios activos en Meta, 3 buscan propietarios y 2 buscan compradores o inquilinos",
+      "fecha": "2026-11-16",
+      "fuente": "https://facebook.example/ads/library/?active_status=active&country=AR&q=Cuadra%20Doce",
+      "confianza": "alta"
+    },
+    {
+      "competidor": "chanar",
+      "titulo": "Captación: de sus 2 anuncios activos en Google, 0 buscan propietarios y 2 buscan compradores o inquilinos",
+      "fecha": "2026-11-16",
+      "fuente": "https://adstransparency.example/?region=AR&domain=casachanar.example",
+      "confianza": "alta"
+    },
+    {
+      "competidor": "faro",
+      "titulo": "Captación: de sus 11 anuncios activos en Meta, 6 buscan propietarios y 5 buscan compradores o inquilinos",
+      "fecha": "2026-11-16",
       "fuente": "https://facebook.example/ads/library/?active_status=active&country=AR&q=Faro%20Sur",
       "confianza": "alta"
     }
