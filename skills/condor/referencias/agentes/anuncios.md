@@ -25,6 +25,7 @@ lupa los que llevan más de 30 días.
    otros rubros. **Solo cuenta un anuncio cuyo anunciante (el nombre de la página) coincide con el competidor.**
    Si podés, entrá por el id de su página (`view_all_page_id=<id>`) y verificá la ciudad o el teléfono en el
    anuncio o en la página. Los anuncios que no se pueden atribuir con seguridad **se descartan** (no se cargan).
+   **0 resultados no es «no anuncia»** (prueba 26/11: un competidor con 0 tenía el píxel de Meta en su web): se carga como «no encontrado con el nombre X» y se dice en «Lo que no pudimos ver».
 2. **Google (búsqueda, YouTube, Display).** Centro de transparencia:
    `https://adstransparency.google.com/?region=<PAIS>&domain=<dominio>` o buscando el anunciante por nombre.
    Muestra los anuncios con fecha de primera y última vez visto.

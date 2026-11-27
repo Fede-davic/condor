@@ -1,6 +1,6 @@
 ---
 name: condor
-description: Cóndor, el agente que espía a la competencia de cualquier negocio, de cualquier rubro, con información pública y actual. Le pasás el nombre de tu negocio y un link tuyo (web, Instagram o Google Maps) y primero te mide a vos, después encuentra a tus competidores y revisa 7 áreas con los indicadores que mandan en tu rubro: precios solo donde se pueden comparar, inventario y calidad de avisos en inmobiliarias, visibilidad y prueba social en servicios, anuncios activos (Meta, Google, TikTok, LinkedIn), redes y contenido que mejor les funciona, reseñas y quejas de sus clientes, su web y su embudo, en qué búsquedas de Google aparecen y qué movimientos hicieron (lanzamientos, contrataciones, aperturas). Entrega un informe HTML con un tablero «vos contra ellos» de 4 indicadores de tu rubro, fichas por competidor, oportunidades y un plan de acción. Usala cuando alguien pida "usá Cóndor", "espiá a mi competencia", "analizá a mis competidores", "qué está haciendo mi competencia", "cuánto cobra mi competencia", "qué anuncios está corriendo X", "un análisis competitivo", "un benchmark de mi rubro", "competitor research" o "¿qué cambió en mi competencia?". También para repetir el espionaje y ver qué cambió desde la última vez.
+description: Cóndor espía a la competencia de cualquier negocio con información pública y actual. Le pasás el nombre de tu negocio, un link tuyo (web, Instagram o Google Maps), tu rubro y tu zona: primero te mide a vos y después a tus competidores con los indicadores que mandan en tu rubro (precios solo donde se pueden comparar, cartera y calidad de avisos en inmobiliarias, unidades comparables en autos, visibilidad en servicios), más anuncios activos, reseñas y quejas, redes, web y movimientos. Entrega un informe HTML con un tablero «vos contra ellos», fichas por competidor, oportunidades y un plan para esta semana. Usala cuando alguien pida "usá Cóndor", "espiá a mi competencia", "analizá a mis competidores", "qué está haciendo mi competencia", "qué anuncios corre X", "un análisis competitivo", "benchmark de mi rubro" o "¿qué cambió en mi competencia?".
 ---
 
 # Cóndor: tu competencia, entera, en un informe
@@ -89,7 +89,8 @@ puede traer Cóndor (en una prueba real, sin navegador faltaron los anuncios, la
     pestaña «Reseñas» de Google Maps y se ordena por «Más bajas». Un navegador sin sesión (Playwright) ve una «vista
     limitada» sin pestaña de reseñas: si pasa, decilo en el informe y usá las alternativas marcadas (reseñas que
     muestre el buscador, Tripadvisor, Restaurant Guru, recomendaciones de Facebook, reputación de Mercado Libre).
-    **Nunca prometas quejas de Maps sin haberlas leído.**
+    **Nunca prometas quejas de Maps sin haberlas leído.** Si hay vista limitada, avisale al dueño ANTES de empezar y
+    pedile que lea él su nota y su cantidad de reseñas; las de la competencia van sin cantidad y fuera del tablero.
   - **Anuncios:** biblioteca de anuncios de Meta (país AR, solo activos); «En circulación desde el…» (antes
     «Comenzó a circular el…»; aceptá los dos) da los días. Solo cuenta el anuncio cuyo anunciante coincide con el
     competidor.

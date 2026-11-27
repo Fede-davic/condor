@@ -1,6 +1,6 @@
 # Qué se compara en cada rubro (lo que manda en el análisis y en el tablero)
 
-Regla madre: **se compara lo que es público, comparable y decide plata.** Nunca se inventa un número para rellenar una
+Regla madre: **se compara lo que es público, comparable y decide plata.** «La competencia» en el tablero es siempre la **mediana** con el n y el rango, nunca un promedio de medianas. Nunca se inventa un número para rellenar una
 tabla. Si un indicador no se puede medir igual para todos (vos incluido), no va.
 
 Siempre en este orden:
@@ -21,10 +21,10 @@ Se compara la máquina de captar y vender.
 
 | Indicador del tablero | Cómo se mide (público) |
 |---|---|
-| **Inventario publicado** | Cantidad de avisos activos de cada inmobiliaria en Zonaprop, Argenprop y Mercado Libre Inmuebles (página de la inmobiliaria en cada portal), separado en venta y alquiler y por tipo (depto, casa, local, terreno). |
+| **Inventario publicado** | Cantidad de avisos activos de cada inmobiliaria en Zonaprop, Argenprop y Mercado Libre Inmuebles (página de la inmobiliaria en cada portal), separado en venta y alquiler y por tipo (depto, casa, local, terreno). **Plan B (probado 26/11, los 3 portales dieron 403 sin sesión):** el listado de propiedades de SU web (casi todas usan un sistema de gestión con página «/Propiedades» o similar, filtrable por operación, tipo y barrio). Decí de qué fuente salió cada número. Si una es 10× más grande que el resto, va aparte como «referente», no en la mediana. |
 | **Precio por m² de su cartera en TU zona** | Mediana de US$/m² (venta) o $/m² (alquiler) de SUS avisos del mismo tipo y barrio. Se compara mediana contra mediana del mismo tipo, nunca un aviso suelto. |
-| **Calidad y antigüedad de los avisos** | De una muestra de 10 avisos por inmobiliaria: % con video o recorrido 360, cantidad de fotos, si muestran precio, y días publicados (fecha de publicación o «publicado hace»). Avisos de más de 90 días = cartera que no rota. |
-| **Captación y reputación** | Anuncios activos en Meta (con su fecha) que buscan PROPIETARIOS («tasamos gratis», «vendé tu propiedad») contra los que buscan compradores; nota y cantidad de reseñas en Google y las quejas que se repiten. |
+| **Calidad y antigüedad de los avisos** | De una muestra de 10 avisos por inmobiliaria: % con video o recorrido 360, cantidad de fotos, si muestran precio, y días publicados (solo si el portal muestra «publicado hace»; las webs propias casi nunca lo muestran: entonces va «no publicado», no se estima). Avisos de más de 90 días = cartera que no rota. Muestra chica (menos de 5 avisos): se dice «muestra chica» y no se saca conclusión. |
+| **Captación y reputación** | Anuncios activos en Meta (con su fecha) que buscan PROPIETARIOS («tasamos gratis», «vendé tu propiedad») contra los que buscan compradores; nota y cantidad de reseñas en Google y las quejas que se repiten. 0 resultados en la biblioteca no prueba que no anuncie (puede anunciar con otro nombre de página): escribí «no encontrado con ese nombre». Una nota sin cantidad de reseñas no va al tablero. |
 
 Sumá si aparece: barrios donde concentran avisos, si publican en portales premium («destacado»), si muestran equipo y matrícula, velocidad de publicación de nuevas propiedades (avisos nuevos en los últimos 7 días).
 Oportunidades típicas: «tienen 3× tus avisos en tu barrio pero el 60 % tiene más de 90 días → mostrá rotación rápida»; «nadie usa video → publicá tus 10 mejores con recorrido»; «2 de 5 invierten en captar propietarios en Meta y vos no».
